@@ -536,7 +536,8 @@
           <label class="f"><span>รหัสไปรษณีย์ *</span><input name="e_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="เช่น 10230"></label>
         </div>
 
-        <label class="f"><span>วันที่ต้องการรับงาน *<br><small style="color:var(--muted)">ช่วงคิวไม่เยอะรอของ 2–5 วัน | ช่วงเทศกาลแนะนำล่วงหน้า 7–14 วันขึ้นไป (ไม่รวมวันจัดส่ง)</small></span><input name="date" type="date"></label>
+        <label class="f"><span>วันที่ต้องการรับงาน *<br><small style="color:var(--muted)">ใช้เวลาทำประมาณ 2–3 วัน เลือกวันรับได้ตั้งแต่ 2 วันขึ้นไป | ช่วงเทศกาลแนะนำล่วงหน้า 7–14 วันขึ้นไป (ไม่รวมวันจัดส่ง)<br>รับของวันถัดไป (งานด่วน) ไม่เกิน 30 ดอก +100 บาท | เกิน 30 ดอก +200 บาท</small></span><input name="date" type="date"></label>
+        <p class="hint" id="rushNote" style="margin-top:-6px;color:#c0392b"></p>
         <label class="f"><span>หมายเหตุเพิ่มเติม</span><textarea name="note"></textarea></label>
 
         <p class="q">สรุปออเดอร์</p>
@@ -676,8 +677,16 @@ document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{
 });
 
 const form=document.getElementById('form');
-const d=new Date();d.setDate(d.getDate()+2);
-form.date.min=d.toISOString().slice(0,10);
+/* วันที่ (เวลาท้องถิ่น): เลือกได้ตั้งแต่พรุ่งนี้ | พรุ่งนี้ = งานด่วน (ไม่เกิน 30 ดอก +100 / เกิน 30 ดอก +200) | ปกติ 2 วันขึ้นไป */
+function localISO(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+function dayISO(n){const t=new Date();t.setDate(t.getDate()+n);return localISO(t);}
+form.date.min=dayISO(1);
+function rushFee(){return (form.date.value&&form.date.value===dayISO(1))?(state.count>30?200:100):0;}
+function updateRushNote(){
+  const n=document.getElementById('rushNote'),f=rushFee();
+  n.textContent=f?'รับของวันถัดไป = งานด่วน +'+f+' บาท (รวมในยอดชำระแล้ว)':'';
+}
+form.date.addEventListener('change',()=>{updateRushNote();renderSummary();});
 
 /* กระดาษมุก: 1–5 ดอก ฟรี | 7–30 ดอก คิดตามราคา | 40 ดอกขึ้นไป ฟรี */
 function addonPrice(base){const n=state.count;return (n<=5||n>=40)?0:base;}
@@ -826,6 +835,7 @@ function priceItems(){
   if(state.bag) add('ถุงกระดาษ '+state.bag,40);
   if(decorExtraPrice()) add('ตกแต่งเพิ่มเกินสิทธิ์ฟรี '+(decorItems()-decorRule().free)+' อย่าง',decorExtraPrice());
   if(state.card&&state.card.indexOf('พิมพ์')>-1) add('การ์ดพิมพ์',5);
+  if(rushFee()) add('งานด่วน (รับวันถัดไป)',rushFee());
   return it;
 }
 function shipInfo(){
@@ -849,18 +859,19 @@ function summaryLines(){
   else if(t.sh.fee===null&&state.delivery==='ems') extra=' ('+t.sh.text+')';
   return ['','💳 สรุปยอดชำระ','ยอดชำระ '+f+' บาท'+extra];
 }
+function rushTxt(){const f=rushFee();return f?' (งานด่วน +'+f+')':'';}
 function deliveryLines(){
   const v=n=>(form.elements[n].value||'').trim()||'-',L=[],d=dmy(form.elements['date'].value);
-  if(state.delivery==='pickup') L.push('6. วันที่รับ : รับหน้าร้าน '+d,'7. ผู้รับ : '+v('p_name')+' โทร '+v('p_phone'));
+  if(state.delivery==='pickup') L.push('6. วันที่รับ : รับหน้าร้าน '+d+rushTxt(),'7. ผู้รับ : '+v('p_name')+' โทร '+v('p_phone'));
   else if(state.delivery==='mass'){
-    L.push('6. วันที่ส่ง : ส่งแมส '+d,'7. ผู้รับ : '+v('m_name'),'8. เวลาเรียกรถ : '+v('m_time'),'9. สถานที่ : '+v('m_place')+(form.m_loc.value.trim()?' ('+form.m_loc.value.trim()+')':''));
-  }else if(state.delivery==='ems') L.push('6. วันที่ส่ง : ส่งไปรษณีย์ EMS '+d+(typeof PRICES[state.count][1]==='number'?' (ค่าส่ง +'+PRICES[state.count][1]+')':''),'7. ผู้รับ : '+v('e_name'),'8. ที่อยู่ : '+v('e_addr')+' '+v('e_zip'));
+    L.push('6. วันที่ส่ง : ส่งแมส '+d+rushTxt(),'7. ผู้รับ : '+v('m_name'),'8. เวลาเรียกรถ : '+v('m_time'),'9. สถานที่ : '+v('m_place')+(form.m_loc.value.trim()?' ('+form.m_loc.value.trim()+')':''));
+  }else if(state.delivery==='ems') L.push('6. วันที่ส่ง : ส่งไปรษณีย์ EMS '+d+rushTxt()+(typeof PRICES[state.count][1]==='number'?' (ค่าส่ง +'+PRICES[state.count][1]+')':''),'7. ผู้รับ : '+v('e_name'),'8. ที่อยู่ : '+v('e_addr')+' '+v('e_zip'));
   const note=(form.elements['note'].value||'').trim();
   if(note) L.push('หมายเหตุ : '+note);
   return L;
 }
 function fullText(){return orderText().concat(deliveryLines(),summaryLines(),['','รบกวนทางร้านแจ้งเลขบัญชีด้วยค่ะ 🙏']).join('\n');}
-function renderSummary(){document.getElementById('summary').textContent=orderText().slice(1).concat(summaryLines()).join('\n');}
+function renderSummary(){updateRushNote();document.getElementById('summary').textContent=orderText().slice(1).concat(summaryLines()).join('\n');}
 function renderDelivery(){
   const emsOk=PRICES[state.count][1]!==null,eb=document.getElementById('emsBtn');
   eb.disabled=!emsOk;
@@ -885,6 +896,7 @@ form.addEventListener('submit',e=>{
   if(state.delivery==='ems'&&!(has('e_name')&&has('e_addr'))){err.textContent='กรุณากรอกชื่อและที่อยู่จัดส่งแบบละเอียด';return;}
   if(state.delivery==='ems'&&!/^\d{5}$/.test(form.e_zip.value.trim())){err.textContent='กรุณากรอกรหัสไปรษณีย์ 5 หลัก';return;}
   if(!form.date.value){err.textContent='กรุณาเลือกวันที่รับงาน';return;}
+  if(form.date.value<dayISO(1)){err.textContent='เลือกวันรับงานได้ตั้งแต่วันพรุ่งนี้เป็นต้นไป (พรุ่งนี้ = งานด่วน)';return;}
   const msg=fullText();
   const url='https://line.me/R/oaMessage/'+LINE_OA+'/?'+encodeURIComponent(msg);
   try{if(navigator.clipboard) navigator.clipboard.writeText(msg);}catch(_){}      // สำรอง: คัดลอกข้อความไว้ให้ด้วย
