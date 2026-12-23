@@ -166,15 +166,16 @@
   /* หน้าของตกแต่ง: ซ้าย ~2/3 | ขวา ~1/3 ตามสัดส่วนใน Figma */
   .decor{display:grid;grid-template-columns:2.05fr 1fr;gap:0 14px;align-items:start;margin-bottom:10px}
   .dtop{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  .dlight{display:block;width:62%;margin-left:auto}
-  .dlight .ph{display:block;aspect-ratio:68/72}
+  .dlight{display:block;width:100%}
+  .dlight .ph{display:block;aspect-ratio:1/1}
   .dstick{display:block;width:100%}
-  .dstick .ph{display:block;aspect-ratio:108/104}
+  .dstick .ph{display:block;aspect-ratio:1/1}
+  .dtop .ptitle{min-height:2.7em}
   .dfluffy{margin-top:42px}
-  .frow{display:grid;grid-template-columns:108fr 120fr;gap:12px;align-items:start}
-  .frow .ot .ph{display:block}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .frow .ot .ph{display:block;aspect-ratio:3/4}
   .dmini{margin-bottom:34px}
-  .bagimg{width:82%;margin-left:auto;aspect-ratio:118/139;border-radius:12px}
+  .bagimg{width:100%;aspect-ratio:148/175;border-radius:12px}
   .dbag .hw2{text-align:left;margin-top:10px}
   .dbag .pills{justify-content:flex-start;margin-top:8px}
   .hw2{font-family:'Mali','Noto Sans Thai',cursive;font-style:italic;font-weight:300;font-size:12px;line-height:1.4;margin-top:8px;text-align:center}
@@ -475,8 +476,8 @@
             <div class="dfluffy">
               <p class="ptitle sm"><span>ชอบฟูๆ สามารถห่อเพิ่มชั้นได้ ชั้นละ 50฿</span></p>
               <div class="frow">
-                <button type="button" class="ot" data-group="fluffy" data-val="ช่อปกติ"><span class="ph" data-img="fluffy-normal.jpg" style="aspect-ratio:108/140"></span><span class="l">ช่อปกติ</span></button>
-                <button type="button" class="ot" data-group="fluffy" data-val="เพิ่มฟู 1 ชั้น"><span class="ph" data-img="fluffy-1.jpg" style="aspect-ratio:120/140"></span><span class="l">ช่อเพิ่มฟู 1 ชั้น<br>(+50฿)</span></button>
+                <button type="button" class="ot" data-group="fluffy" data-val="ช่อปกติ"><span class="ph" data-img="fluffy-normal.jpg"></span><span class="l">ช่อปกติ</span></button>
+                <button type="button" class="ot" data-group="fluffy" data-val="เพิ่มฟู 1 ชั้น"><span class="ph" data-img="fluffy-1.jpg"></span><span class="l">ช่อเพิ่มฟู 1 ชั้น<br>(+50฿)</span></button>
               </div>
               <p class="hint" style="margin-top:8px">ต้องการเพิ่มมากกว่า 1 ชั้น แจ้งในหมายเหตุได้ค่ะ (ชั้นละ 50฿)</p>
             </div>
