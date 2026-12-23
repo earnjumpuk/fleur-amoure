@@ -779,28 +779,30 @@ function enforceCardLimit(){
 const th=s=>String(s).split(' / ').pop();
 const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(s||'-');};
 function orderText(){
-  const crown={small:'มงกุฎเล็ก',medium:'มงกุฎกลาง',large:'มงกุฎใหญ่'}[state.crown];
+  const pp=x=>x?' +'+x:'';
+  const crown={small:'มงกุฎเล็ก',medium:'มงกุฎกลาง +20',large:'มงกุฎใหญ่ +50'}[state.crown];
   let paper=th(state.paper)+' (สาด้านใน '+th(state.inner)+')';
-  if(state.pearl) paper+=' + มุก '+th(state.pearl);
-  if(state.handle) paper+=' + มุกด้านจับ แบบ '+state.handle;
+  if(state.pearl) paper+=' + มุก '+({white:'ขาว',black:'ดำ',pink:'ชมพู'}[state.pearl]||th(state.pearl))+pp(addonPrice(20));
+  if(state.handle) paper+=' + มุกด้านจับ แบบ '+state.handle+pp(addonPrice(50));
   const d=[];
   if(crown) d.push(crown);
   if(state.butterfly) d.push('ผีเสื้อ');
-  if(state.bow) d.push(state.bow);
-  if(state.minibow) d.push('โบว์จิ๋วรอบช่อ');
-  if(state.light) d.push('ไฟ');
-  if(state.stick) d.push('ไม้ปักการ์ด');
-  if(state.fluffy==='เพิ่มฟู 1 ชั้น') d.push('ห่อเพิ่มฟู 1 ชั้น');
-  if(state.bag) d.push('ถุงกระดาษ'+state.bag);
+  if(state.bow) d.push(state.bow+(state.bow.indexOf('dior')>-1?' +20':''));
+  if(state.minibow) d.push('โบว์จิ๋วรอบช่อ'+pp(miniBowPrice()));
+  if(state.light) d.push('ไฟ +20');
+  if(state.stick) d.push('ไม้ปักการ์ด +10');
+  if(state.fluffy==='เพิ่มฟู 1 ชั้น') d.push('ห่อเพิ่มฟู 1 ชั้น +50');
+  if(state.bag) d.push('ถุงกระดาษ'+state.bag+' +40');
+  if(decorExtraPrice()) d.push('ตกแต่งเกินสิทธิ์ฟรี '+(decorItems()-decorRule().free)+' อย่าง +'+decorExtraPrice());
   let card='ไม่เอา';
   if(state.card){
     const c=state.card.replace(/\s*\(\+5 บาท\)/,'');
     const msg=form.writeMode.value==='self'?'นำไปเขียนเอง':(form.cardmsg.value.trim().replace(/\n/g,' / ')||'ไม่ระบุข้อความ')+' (ร้านเขียนให้)';
-    card=c+' : '+msg;
+    card=c+(c.indexOf('พิมพ์')>-1?' +5':'')+' : '+msg;
   }
   return [
     '🌷 ออเดอร์ช่อ Glitter - Fleur Amoure',
-    '1. รุ่นสินค้า : '+state.count+' ดอก',
+    '1. รุ่นสินค้า : '+state.count+' ดอก ('+PRICES[state.count][0]+' บาท)',
     '2. สีดอกไม้ : '+state.flower.map(th).join(' + '),
     '3. สีกระดาษ : '+paper,
     '4. ของตกแต่ง : '+(d.length?d.join(', '):'ไม่เอา'),
@@ -816,12 +818,12 @@ function priceItems(){
   if(state.crown) add('มงกุฎ'+({small:'เล็ก',medium:'กลาง',large:'ใหญ่'}[state.crown]),{small:0,medium:20,large:50}[state.crown]);
   if(state.butterfly) add('ผีเสื้อ',0);
   if(state.bow) add(state.bow,state.bow.indexOf('dior')>-1?20:0);
-  if(decorExtraPrice()) add('ตกแต่งเพิ่มเกินสิทธิ์ฟรี '+(decorItems()-decorRule().free)+' อย่าง',decorExtraPrice());
+  if(state.minibow) add('โบว์จิ๋วรอบช่อ',miniBowPrice()||0);
   if(state.light) add('เพิ่มไฟ',20);
   if(state.stick) add('ไม้ปักการ์ด',10);
-  if(state.minibow) add('โบว์จิ๋วรอบช่อ',miniBowPrice()||0);
   if(state.fluffy==='เพิ่มฟู 1 ชั้น') add('ห่อเพิ่มฟู 1 ชั้น',50);
   if(state.bag) add('ถุงกระดาษ '+state.bag,40);
+  if(decorExtraPrice()) add('ตกแต่งเพิ่มเกินสิทธิ์ฟรี '+(decorItems()-decorRule().free)+' อย่าง',decorExtraPrice());
   if(state.card&&state.card.indexOf('พิมพ์')>-1) add('การ์ดพิมพ์',5);
   return it;
 }
@@ -851,7 +853,7 @@ function deliveryLines(){
   if(state.delivery==='pickup') L.push('6. วันที่รับ : รับหน้าร้าน '+d,'7. ผู้รับ : '+v('p_name')+' โทร '+v('p_phone'));
   else if(state.delivery==='mass'){
     L.push('6. วันที่ส่ง : ส่งแมส '+d,'7. ผู้รับ : '+v('m_name'),'8. เวลาเรียกรถ : '+v('m_time'),'9. สถานที่ : '+v('m_place')+(form.m_loc.value.trim()?' ('+form.m_loc.value.trim()+')':''));
-  }else if(state.delivery==='ems') L.push('6. วันที่ส่ง : ส่งไปรษณีย์ EMS '+d,'7. ผู้รับ : '+v('e_name'),'8. ที่อยู่ : '+v('e_addr')+' '+v('e_zip'));
+  }else if(state.delivery==='ems') L.push('6. วันที่ส่ง : ส่งไปรษณีย์ EMS '+d+(typeof PRICES[state.count][1]==='number'?' (ค่าส่ง +'+PRICES[state.count][1]+')':''),'7. ผู้รับ : '+v('e_name'),'8. ที่อยู่ : '+v('e_addr')+' '+v('e_zip'));
   const note=(form.elements['note'].value||'').trim();
   if(note) L.push('หมายเหตุ : '+note);
   return L;
