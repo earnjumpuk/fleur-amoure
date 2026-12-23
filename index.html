@@ -776,35 +776,36 @@ function enforceCardLimit(){
   ta.placeholder=n===Infinity?'พิมพ์ข้อความ (ไทย/ENG) การ์ดพิมพ์เขียนประโยคยาวได้':'พิมพ์ข้อความ (ไทย/ENG) ร้านเขียนได้ไม่เกิน '+n+' บรรทัด';
   document.getElementById('cardLimitNote').textContent=n===2?'การ์ด HAPPY BIRTHDAY / CONGRATULATIONS เขียนเพิ่มได้ไม่เกิน 2 บรรทัด':'';
 }
+const th=s=>String(s).split(' / ').pop();
+const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(s||'-');};
 function orderText(){
-  const pl=p=>addonPrice(p)?'+'+addonPrice(p)+' บาท':'ฟรี';
-  const addons=[];
-  if(state.pearl) addons.push('กระดาษมุก สี '+state.pearl+' ('+pl(20)+')');
-  if(state.handle) addons.push('กระดาษมุก + ด้านจับ แบบที่ '+state.handle+' ('+pl(50)+')');
-  const lines=[
-    'สั่งทำช่อ Glitter (Custom) - Fleur Amoure',
-    'จำนวนดอก: '+state.count+' ดอก (ราคา '+PRICES[state.count][0]+' บาท รวมของตกแต่ง)',
-    'สีดอก: '+state.flower.join(' + '),
-    'สีกระดาษ: '+state.paper,
-    'สีกระดาษสาด้านใน: '+state.inner,
-    'เพิ่มเติม: '+(addons.length?addons.join(', '):'ไม่มี'),
-    'มงกุฎ: '+({small:'เล็ก (ฟรี)',medium:'กลาง (+20 บาท)',large:'ใหญ่ (+50 บาท)'}[state.crown]||'ไม่เอา'),
-    'ผีเสื้อ: '+(state.butterfly?'เอา':'ไม่เอา'),
-    'โบว์บนช่อ: '+(state.bow?state.bow+(state.bow.indexOf('dior')>-1?' (+20 บาท)':''):'ไม่เอา'),
-    'สิทธิ์ตกแต่งฟรี: '+decorRule().free+' อย่าง (ใช้ '+Math.min(decorItems(),decorRule().free)+')'+(decorExtraPrice()?' | ตกแต่งเพิ่ม '+(decorItems()-decorRule().free)+' อย่าง (+'+decorExtraPrice()+' บาท)':''),
-    'ของตกแต่ง: '+(function(){
-      const d=[];
-      if(state.light) d.push('เพิ่มไฟ (+20 บาท)');
-      if(state.stick) d.push('ไม้ปักการ์ด (+10 บาท)');
-      if(state.minibow) d.push('โบว์จิ๋วรอบช่อ (+'+miniBowPrice()+' บาท)');
-      if(state.fluffy==='เพิ่มฟู 1 ชั้น') d.push('ห่อเพิ่มฟู 1 ชั้น (+50 บาท)');
-      if(state.bag) d.push('ถุงกระดาษ '+state.bag+' (+40 บาท)');
-      return d.length?d.join(', '):'ไม่เอา';
-    })(),
-    'การ์ด: '+(state.card||'ไม่เอา'),
-    'ข้อความการ์ด: '+(form.writeMode.value==='self'?'นำไปเขียนเอง':((form.cardmsg.value.trim().replace(/\n/g,' / ')||'ไม่ระบุ')+' (ร้านเขียนให้)')),
+  const crown={small:'มงกุฎเล็ก',medium:'มงกุฎกลาง',large:'มงกุฎใหญ่'}[state.crown];
+  let paper=th(state.paper)+' (สาด้านใน '+th(state.inner)+')';
+  if(state.pearl) paper+=' + มุก '+th(state.pearl);
+  if(state.handle) paper+=' + มุกด้านจับ แบบ '+state.handle;
+  const d=[];
+  if(crown) d.push(crown);
+  if(state.butterfly) d.push('ผีเสื้อ');
+  if(state.bow) d.push(state.bow);
+  if(state.minibow) d.push('โบว์จิ๋วรอบช่อ');
+  if(state.light) d.push('ไฟ');
+  if(state.stick) d.push('ไม้ปักการ์ด');
+  if(state.fluffy==='เพิ่มฟู 1 ชั้น') d.push('ห่อเพิ่มฟู 1 ชั้น');
+  if(state.bag) d.push('ถุงกระดาษ'+state.bag);
+  let card='ไม่เอา';
+  if(state.card){
+    const c=state.card.replace(/\s*\(\+5 บาท\)/,'');
+    const msg=form.writeMode.value==='self'?'นำไปเขียนเอง':(form.cardmsg.value.trim().replace(/\n/g,' / ')||'ไม่ระบุข้อความ')+' (ร้านเขียนให้)';
+    card=c+' : '+msg;
+  }
+  return [
+    '🌷 ออเดอร์ช่อ Glitter - Fleur Amoure',
+    '1. รุ่นสินค้า : '+state.count+' ดอก',
+    '2. สีดอกไม้ : '+state.flower.map(th).join(' + '),
+    '3. สีกระดาษ : '+paper,
+    '4. ของตกแต่ง : '+(d.length?d.join(', '):'ไม่เอา'),
+    '5. การ์ด : '+card
   ];
-  return lines;
 }
 /* ---------- สรุปยอด ---------- */
 function priceItems(){
@@ -836,25 +837,26 @@ function totals(){
   return {it:it,sub:sub,sh:sh,total:sub+(typeof sh.fee==='number'?sh.fee:0)};
 }
 function summaryLines(){
-  const t=totals(),L=['━━ สรุปยอด ━━'];
-  t.it.forEach(x=>L.push('• '+x[0]+': '+(x[1]?x[1]+' บาท':'ฟรี')));
-  L.push('รวมค่าสินค้า: '+t.sub+' บาท');
-  L.push('ค่าส่ง: '+t.sh.text);
-  L.push('ยอดรวมทั้งหมด: '+t.total+' บาท'+(t.sh.fee===null?' (ยังไม่รวมค่าส่ง)':''));
-  return L;
+  const t=totals(),parts=t.it.filter(x=>x[1]>0).map(x=>x[1]);
+  if(typeof t.sh.fee==='number'&&t.sh.fee>0) parts.push(t.sh.fee);
+  let f=parts.join('+');if(parts.length>1) f+='='+t.total;
+  if(parts.length===0) f=String(t.total);
+  let extra='';
+  if(state.delivery==='mass') extra=' (ยังไม่รวมค่าส่งแมส ร้านแจ้งตามจริง)';
+  else if(t.sh.fee===null&&state.delivery==='ems') extra=' ('+t.sh.text+')';
+  return ['','💳 สรุปยอดชำระ','ยอดชำระ '+f+' บาท'+extra];
 }
 function deliveryLines(){
-  const v=n=>(form.elements[n].value||'').trim()||'-',L=[];
-  L.push('วันที่รับงาน: '+v('date'));
-  if(state.delivery==='pickup') L.push('วิธีรับ: รับหน้าร้าน (ลาดพร้าว 76)','ชื่อ: '+v('p_name'),'เบอร์โทร: '+v('p_phone'));
+  const v=n=>(form.elements[n].value||'').trim()||'-',L=[],d=dmy(form.elements['date'].value);
+  if(state.delivery==='pickup') L.push('6. วันที่รับ : รับหน้าร้าน '+d,'7. ผู้รับ : '+v('p_name')+' โทร '+v('p_phone'));
   else if(state.delivery==='mass'){
-    L.push('วิธีรับ: ส่งแมส','ชื่อ: '+v('m_name'),'เวลาเรียกรถ: '+v('m_time'),'สถานที่: '+v('m_place'));
-    if(form.m_loc.value.trim()) L.push('โลเคชัน: '+form.m_loc.value.trim());
-  }else if(state.delivery==='ems') L.push('วิธีรับ: ส่งไปรษณีย์ EMS','ชื่อผู้รับ: '+v('e_name'),'ที่อยู่: '+v('e_addr'),'รหัสไปรษณีย์: '+v('e_zip'));
-  L.push('หมายเหตุ: '+v('note'));
+    L.push('6. วันที่ส่ง : ส่งแมส '+d,'7. ผู้รับ : '+v('m_name'),'8. เวลาเรียกรถ : '+v('m_time'),'9. สถานที่ : '+v('m_place')+(form.m_loc.value.trim()?' ('+form.m_loc.value.trim()+')':''));
+  }else if(state.delivery==='ems') L.push('6. วันที่ส่ง : ส่งไปรษณีย์ EMS '+d,'7. ผู้รับ : '+v('e_name'),'8. ที่อยู่ : '+v('e_addr')+' '+v('e_zip'));
+  const note=(form.elements['note'].value||'').trim();
+  if(note) L.push('หมายเหตุ : '+note);
   return L;
 }
-function fullText(){return orderText().concat(deliveryLines(),summaryLines(),['','รบกวนทางร้านแจ้งเลขบัญชีสำหรับชำระเงินด้วยค่ะ 🙏']).join('\n');}
+function fullText(){return orderText().concat(deliveryLines(),summaryLines(),['','รบกวนทางร้านแจ้งเลขบัญชีด้วยค่ะ 🙏']).join('\n');}
 function renderSummary(){document.getElementById('summary').textContent=orderText().slice(1).concat(summaryLines()).join('\n');}
 function renderDelivery(){
   const emsOk=PRICES[state.count][1]!==null,eb=document.getElementById('emsBtn');
