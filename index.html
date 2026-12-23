@@ -7,7 +7,6 @@
 <meta name="description" content="ดอกไม้ประดิษฐ์ดีไซน์พิเศษ ช่อ Glitter, flower box, ช่อเงิน ช่วงปกติรอของ 2–5 วัน ช่วงเทศกาลแนะนำสั่งล่วงหน้า 7–14 วัน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@1,300&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -111,7 +110,7 @@
   .pt .l{display:block;margin-top:8px;font-size:11px}
   .pgroup.a .pt .l{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.5px;text-transform:uppercase;white-space:nowrap}
   .pnote{width:112px;flex:none;position:relative;text-align:center}
-  .pnote .hw{font-family:'Mali','Noto Sans Thai',cursive;font-style:italic;font-weight:300;font-size:13px;line-height:1.35;margin-bottom:6px;min-height:36px}
+  .pnote .hw{font-family:'Noto Sans Thai',sans-serif;font-style:normal;font-weight:400;color:#555;font-size:13px;line-height:1.35;margin-bottom:6px;min-height:36px}
   .pnote .circ{width:112px;height:112px;border-radius:50%;background-color:var(--soft)}
   .pnote .arr{position:absolute;left:-4px;top:30px}
   .ot{border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:center;color:var(--ink);min-width:0}
@@ -179,7 +178,7 @@
   .bagimg{width:100%;aspect-ratio:148/175;border-radius:12px}
   .dbag .hw2{text-align:left;margin-top:10px}
   .dbag .pills{justify-content:flex-start;margin-top:8px}
-  .hw2{font-family:'Mali','Noto Sans Thai',cursive;font-style:italic;font-weight:300;font-size:12px;line-height:1.4;margin-top:8px;text-align:center}
+  .hw2{font-family:'Noto Sans Thai',sans-serif;font-style:normal;font-weight:400;color:#555;font-size:12px;line-height:1.4;margin-top:8px;text-align:center}
   .pillo{border:0;border-radius:999px;background:#ececec;color:var(--ink);padding:8px 22px;font:inherit;font-size:13px;cursor:pointer}
   .pillo.sel{box-shadow:inset 0 0 0 2px var(--ink)}
   .pills{display:flex;gap:10px;justify-content:center;margin-top:10px}
@@ -356,7 +355,7 @@
         </div>
 
         <div class="pdiv"></div>
-        <p class="ptitle"><span>เลือกกระดาษมุก + ด้านจับ <span id="priceB">/ +50 บาท</span></span></p>
+        <p class="ptitle"><span>เลือกด้านจับ <span id="priceB">/ +30 บาท</span></span></p>
         <div class="pgroup b">
           <div class="opts">
             <button type="button" class="pt" data-group="handle" data-val="1"><span class="ph" data-img="handle-1.jpg"></span><span class="l">ด้านจับ 1</span></button>
@@ -701,7 +700,7 @@ function decorRule(){const n=state.count||0;if(n<=3)return{free:1,max:1,extra:0}
 function decorItems(){return (state.crown==='small'?1:0)+(state.butterfly?1:0)+((state.bow&&state.bow.indexOf('dior')===-1)?1:0);}
 function decorExtraPrice(){const r=decorRule();return Math.max(0,decorItems()-r.free)*r.extra;}
 function trimDecor(){const r=decorRule();while(decorItems()>r.max){if(state.bow&&state.bow.indexOf('dior')===-1)state.bow=null;else if(state.butterfly)state.butterfly=false;else if(state.crown==='small')state.crown=null;else break;}}
-function addonSum(){return decorExtraPrice()+(state.pearl?addonPrice(20):0)+(state.handle?addonPrice(50):0)+(state.crown==='medium'?20:state.crown==='large'?50:0)+((state.bow&&state.bow.indexOf('dior')>-1)?20:0)+((state.card&&state.card.indexOf('พิมพ์')>-1)?5:0)+(state.light?20:0)+(state.stick?10:0)+(state.fluffy==='เพิ่มฟู 1 ชั้น'?50:0)+(state.bag?40:0)+(state.minibow?(miniBowPrice()||0):0);}
+function addonSum(){return decorExtraPrice()+(state.pearl?addonPrice(20):0)+(state.handle?addonPrice(30):0)+(state.crown==='medium'?20:state.crown==='large'?50:0)+((state.bow&&state.bow.indexOf('dior')>-1)?20:0)+((state.card&&state.card.indexOf('พิมพ์')>-1)?5:0)+(state.light?20:0)+(state.stick?10:0)+(state.fluffy==='เพิ่มฟู 1 ชั้น'?50:0)+(state.bag?40:0)+(state.minibow?(miniBowPrice()||0):0);}
 function shipText(){const s=PRICES[state.count][1];return s===null?'ส่งแมสเท่านั้น (ค่าส่งคิดตามจริง)':s+' บาท (กรณีจัดส่ง)';}
 /* โบว์จิ๋วรอบช่อ: เพิ่มได้ตั้งแต่ 7 ดอก | 7–30 ดอก +20 | 40–50 ดอก +30 | 60 ดอกขึ้นไป +50 */
 function miniBowPrice(){const n=state.count;if(!n||n<7)return null;return n<=30?20:(n<=50?30:50);}
@@ -722,7 +721,7 @@ function paintSel(){
     let sel=false,any=false,single=true;
     if(g==='count'){sel=state.count===+v;any=!!state.count;}
     else if(g==='flower'){sel=state.flower.indexOf(v)>-1;any=state.flower.length>0;}
-    else if(g==='ph'){sel=state[el.dataset.group]===v;any=!!(state.pearl||state.handle);}
+    else if(g==='ph'){sel=state[el.dataset.group]===v;any=!!state[el.dataset.group];}
     else if(BOOLS.includes(g)){sel=!!state[g];single=false;}
     else{sel=state[g]===v;any=!!state[g];}
     el.classList.toggle('sel',sel);
@@ -767,17 +766,16 @@ document.querySelectorAll('.ot').forEach(b=>b.addEventListener('click',()=>{
 function renderAddons(){
   const free=addonPrice(1)===0;
   document.getElementById('addonNote').textContent=free
-    ?'จำนวน '+state.count+' ดอก เลือกกระดาษมุกได้ฟรี'
+    ?'จำนวน '+state.count+' ดอก เลือกกระดาษมุกหรือด้านจับได้ฟรี'
     :'จำนวน '+state.count+' ดอก คิดค่าบริการเพิ่มตามราคาด้านล่าง';
   document.getElementById('priceA').textContent=priceLabel(addonPrice(20));
-  document.getElementById('priceB').textContent='/ '+priceLabel(addonPrice(50));
+  document.getElementById('priceB').textContent='/ '+priceLabel(addonPrice(30));
   syncPearl();
 }
 function syncPearl(){paintSel();}
 document.querySelectorAll('.pt').forEach(b=>b.addEventListener('click',()=>{
-  const g=b.dataset.group,o=g==='pearl'?'handle':'pearl';
+  const g=b.dataset.group;
   state[g]=state[g]===b.dataset.val?null:b.dataset.val;   // กดซ้ำเพื่อยกเลิก
-  state[o]=null;                                          // เลือกได้อย่างใดอย่างหนึ่ง
   syncPearl();
 }));
 /* จำนวนบรรทัดที่ร้านเขียนให้: การ์ดพิมพ์ = ยาวได้ | HAPPY BIRTHDAY / CONGRATULATIONS = 2 บรรทัด | แบบอื่น = 3 บรรทัด */
@@ -795,7 +793,7 @@ function orderText(){
   const crown={small:'มงกุฎเล็ก',medium:'มงกุฎกลาง +20',large:'มงกุฎใหญ่ +50'}[state.crown];
   let paper=th(state.paper)+' (สาด้านใน '+th(state.inner)+')';
   if(state.pearl) paper+=' + มุก '+({white:'ขาว',black:'ดำ',pink:'ชมพู'}[state.pearl]||th(state.pearl))+pp(addonPrice(20));
-  if(state.handle) paper+=' + มุกด้านจับ แบบ '+state.handle+pp(addonPrice(50));
+  if(state.handle) paper+=' + ด้านจับ แบบ '+state.handle+pp(addonPrice(30));
   const d=[];
   if(crown) d.push(crown);
   if(state.butterfly) d.push('ผีเสื้อ');
@@ -826,7 +824,7 @@ function priceItems(){
   const n=state.count,it=[],add=(l,a)=>it.push([l,a]);
   add('ช่อ Glitter '+n+' ดอก (รวมของตกแต่งตามราคาช่อ)',PRICES[n][0]);
   if(state.pearl) add('กระดาษมุก สี '+state.pearl,addonPrice(20));
-  if(state.handle) add('กระดาษมุก + ด้านจับ แบบที่ '+state.handle,addonPrice(50));
+  if(state.handle) add('ด้านจับ แบบที่ '+state.handle,addonPrice(30));
   if(state.crown) add('มงกุฎ'+({small:'เล็ก',medium:'กลาง',large:'ใหญ่'}[state.crown]),{small:0,medium:20,large:50}[state.crown]);
   if(state.butterfly) add('ผีเสื้อ',0);
   if(state.bow) add(state.bow,state.bow.indexOf('dior')>-1?20:0);
