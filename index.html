@@ -511,6 +511,7 @@
         <div class="pills wrap" id="deliveryPills">
           <button type="button" class="pillo dm" data-sg="delivery" data-val="pickup">รับหน้าร้าน</button>
           <button type="button" class="pillo dm" data-sg="delivery" data-val="mass">ส่งแมส</button>
+          <button type="button" class="pillo dm" data-sg="delivery" data-val="rider">เรียกรถมารับเอง</button>
           <button type="button" class="pillo dm" data-sg="delivery" data-val="ems" id="emsBtn">ส่งไปรษณีย์ EMS</button>
         </div>
         <p class="hint" id="deliveryNote" style="margin-top:8px"></p>
@@ -521,10 +522,18 @@
           <label class="f"><span>เบอร์โทร *</span><input name="p_phone" type="tel" inputmode="tel" autocomplete="tel"></label>
         </div>
 
+        <div class="dgroup hidden" data-for="rider">
+          <p class="hint">ลูกค้าเรียกรถ (เช่น Grab / Lalamove / Bolt) มารับสินค้าที่ร้านลาดพร้าว 76 เอง (ไม่มีค่าส่งจากร้าน)</p>
+          <label class="f"><span>ชื่อ *</span><input name="r_name" autocomplete="name"></label>
+          <label class="f"><span>เบอร์โทร *</span><input name="r_phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+          <label class="f"><span>เวลาที่รถจะมารับ *</span><input name="r_time" type="time"></label>
+        </div>
+
         <div class="dgroup hidden" data-for="mass">
           <p class="hint">ส่งแมสในกรุงเทพและปริมณฑล ค่าส่งคิดตามจริง ร้านจะแจ้งอีกครั้ง</p>
+          <p class="hint" style="color:#c0392b">*กรณีต้องการรับสินค้าก่อนเวลาร้านเปิด (ก่อน 10:00 น.) รบกวนลูกค้าเลือก "เรียกรถมารับเอง" และเรียกรถมารับด้วยตนเองค่ะ</p>
           <label class="f"><span>ชื่อ *</span><input name="m_name" autocomplete="name"></label>
-          <label class="f"><span>เวลาเรียกรถ *</span><input name="m_time" type="time"></label>
+          <label class="f"><span>เวลาเรียกรถ * <small style="color:var(--muted)">(ส่งได้ตั้งแต่ 10:00–23:00 น.)</small></span><input name="m_time" type="time" min="10:00" max="23:00"></label>
           <label class="f"><span>สถานที่ส่ง *</span><textarea name="m_place" placeholder="ชื่อสถานที่ / ที่อยู่ที่ให้แมสไปส่ง"></textarea></label>
           <label class="f"><span>แชร์โลเคชัน (ไม่บังคับ)</span><input name="m_loc" type="url" inputmode="url" placeholder="วางลิงก์ Google Maps หรือลิงก์แชร์โลเคชัน"></label>
         </div>
@@ -840,6 +849,7 @@ function priceItems(){
 function shipInfo(){
   const d=state.delivery,f=PRICES[state.count][1];
   if(d==='pickup') return {fee:0,text:'ไม่มี (รับหน้าร้าน)'};
+  if(d==='rider') return {fee:0,text:'ไม่มี (ลูกค้าเรียกรถมารับเอง)'};
   if(d==='mass') return {fee:null,text:'ส่งแมส คิดตามจริง (ร้านแจ้งอีกครั้ง)'};
   if(d==='ems') return f===null?{fee:null,text:'ช่อขนาดนี้ส่งแมสเท่านั้น'}:{fee:f,text:'ส่งไปรษณีย์ EMS '+f+' บาท'};
   return {fee:null,text:'ยังไม่ได้เลือกวิธีรับสินค้า'};
@@ -862,6 +872,7 @@ function rushTxt(){const f=rushFee();return f?' (งานด่วน +'+f+')':
 function deliveryLines(){
   const v=n=>(form.elements[n].value||'').trim()||'-',L=[],d=dmy(form.elements['date'].value);
   if(state.delivery==='pickup') L.push('6. วันที่รับ : รับหน้าร้าน '+d+rushTxt(),'7. ผู้รับ : '+v('p_name')+' โทร '+v('p_phone'));
+  else if(state.delivery==='rider') L.push('6. วันที่รับ : ลูกค้าเรียกรถมารับเอง '+d+rushTxt(),'7. ผู้รับ : '+v('r_name')+' โทร '+v('r_phone'),'8. เวลารถมารับ : '+v('r_time'));
   else if(state.delivery==='mass'){
     L.push('6. วันที่ส่ง : ส่งแมส '+d+rushTxt(),'7. ผู้รับ : '+v('m_name'),'8. เวลาเรียกรถ : '+v('m_time'),'9. สถานที่ : '+v('m_place')+(form.m_loc.value.trim()?' ('+form.m_loc.value.trim()+')':''));
   }else if(state.delivery==='ems') L.push('6. วันที่ส่ง : ส่งไปรษณีย์ EMS '+d+rushTxt()+(typeof PRICES[state.count][1]==='number'?' (ค่าส่ง +'+PRICES[state.count][1]+')':''),'7. ผู้รับ : '+v('e_name'),'8. ที่อยู่ : '+v('e_addr')+' '+v('e_zip'));
@@ -891,7 +902,9 @@ form.addEventListener('submit',e=>{
   const has=n=>!!form.elements[n].value.trim();
   if(!state.delivery){err.textContent='กรุณาเลือกวิธีรับสินค้า';return;}
   if(state.delivery==='pickup'&&!(has('p_name')&&has('p_phone'))){err.textContent='กรุณากรอกชื่อและเบอร์โทร';return;}
+  if(state.delivery==='rider'&&!(has('r_name')&&has('r_phone')&&has('r_time'))){err.textContent='กรุณากรอกชื่อ เบอร์โทร และเวลาที่รถจะมารับ';return;}
   if(state.delivery==='mass'&&!(has('m_name')&&has('m_time')&&has('m_place'))){err.textContent='กรุณากรอกชื่อ เวลาเรียกรถ และสถานที่ส่ง';return;}
+  if(state.delivery==='mass'&&(form.m_time.value<'10:00'||form.m_time.value>'23:00')){err.textContent='ส่งแมสได้ตั้งแต่เวลา 10:00 ถึง 23:00 น. กรุณาเลือกเวลาใหม่';return;}
   if(state.delivery==='ems'&&!(has('e_name')&&has('e_addr'))){err.textContent='กรุณากรอกชื่อและที่อยู่จัดส่งแบบละเอียด';return;}
   if(state.delivery==='ems'&&!/^\d{5}$/.test(form.e_zip.value.trim())){err.textContent='กรุณากรอกรหัสไปรษณีย์ 5 หลัก';return;}
   if(!form.date.value){err.textContent='กรุณาเลือกวันที่รับงาน';return;}
