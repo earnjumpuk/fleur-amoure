@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
-<title>สั่งทำช่อ Glitter | Fleur Amoure Bangkok</title>
+<title>ช่อ Glitter | Fleur Amoure Bangkok</title>
 <meta name="description" content="ดอกไม้ประดิษฐ์ดีไซน์พิเศษ ช่อ Glitter, flower box, ช่อเงิน ช่วงปกติรอของ 2–5 วัน ช่วงเทศกาลแนะนำสั่งล่วงหน้า 7–14 วัน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,7 +218,7 @@
 <div class="page">
 
 <header>
-  <a class="logo" href="order.html" aria-label="Fleur Amoure Bangkok">
+  <a class="logo" href="#glitter" data-go="glitter" aria-label="Fleur Amoure Bangkok">
     <img src="assets/logo.png" alt="Fleur Amoure Bangkok" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'Fleur AMOURE’<small>BANGKOK</small>'}))">
   </a>
 </header>
@@ -228,12 +228,46 @@
   <!-- ============ HOME ============ -->
 
   <!-- ============ ช่อ Glitter ============ -->
+  <section id="glitter" data-view class="hidden">
+    <h1>ช่อ Glitter</h1>
+    <p class="lead">ดอกไม้ประดิษฐ์ดีไซน์พิเศษ รังสรรค์อย่างใส่ใจในทุกรายละเอียด เพื่อส่งต่อความรู้สึกดี ๆ ให้กับคนสำคัญ<br>
+      <b>ช่วงคิวไม่เยอะ รอของประมาณ 2–5 วัน<br>ช่วงเทศกาลแนะนำสั่งล่วงหน้าประมาณ 7–14 วันขึ้นไป (ไม่รวมวันจัดส่ง)<br>งานด่วนมีค่าบริการเพิ่มเติม</b></p>
+
+    <div class="pair">
+      <figure>
+        <a href="#catalog" data-go="catalog">
+          <div class="ph" data-img="glitter-sample.jpg"></div>
+          <figcaption>ตัวอย่างงาน</figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="#custom" data-go="custom">
+          <div class="ph" data-img="glitter-custom.jpg"></div>
+          <figcaption>สั่งทำ (Custom)</figcaption>
+        </a>
+      </figure>
+    </div>
+
+    <div class="envelope">
+      <div class="ph wide" data-img="glitter-pricelist.jpg">ใส่รูปราคา<br>assets/glitter-pricelist.jpg</div>
+    </div>
+    <p class="center" style="margin-top:18px"><a class="btn" href="#custom" data-go="custom">สั่งทำช่อ Glitter</a></p>
+  </section>
 
   <!-- ============ flower box ============ -->
 
   <!-- ============ ช่อเงิน ============ -->
 
   <!-- ============ สั่งทำ (Custom) ============ -->
+  <section id="catalog" data-view class="hidden">
+    <h1>ตัวอย่างงาน</h1>
+    <p class="lead">กำลังจัดทำแคตตาล็อกตัวอย่างงานพร้อมราคา เร็วๆ นี้<br>ระหว่างนี้ดูตัวอย่างงานของร้านได้ที่ Instagram หรือสอบถามแบบที่ชอบทาง LINE ได้เลยค่ะ</p>
+    <p class="center" style="margin-top:22px"><a class="btn" href="https://www.instagram.com/flo.ralbe/" target="_blank" rel="noopener">ดูตัวอย่างงานที่ IG</a></p>
+    <p class="center" style="margin-top:12px"><a class="btn" href="https://line.me/R/ti/p/@097agqml" target="_blank" rel="noopener">สอบถามทาง LINE</a></p>
+    <p class="center" style="margin-top:12px"><a class="btn" href="#custom" data-go="custom">สั่งทำ (Custom)</a></p>
+    <p class="center" style="margin-top:16px"><a href="#glitter" data-go="glitter" style="font-size:13px">&larr; กลับ</a></p>
+  </section>
+
   <section id="custom" data-view class="hidden">
     <h1 class="center">How to Booking</h1>
     <p class="hint center" style="margin-top:-6px">สั่งทำ (Custom) เฉพาะช่อ Glitter</p>
@@ -529,18 +563,18 @@ document.querySelectorAll('[data-img]').forEach(el=>{
 /* ========= สลับหน้า ========= */
 const views=[...document.querySelectorAll('[data-view]')];
 function show(id){
-  if(!views.some(v=>v.id===id)) id='home';
+  if(!views.some(v=>v.id===id)) id='glitter';
   views.forEach(v=>v.classList.toggle('hidden',v.id!==id));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===id));
   window.scrollTo({top:0});
 }
-addEventListener('hashchange',()=>show('custom'));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-go]'); if(!a) return;
   e.preventDefault(); history.pushState(null,'','#'+a.dataset.go); show(a.dataset.go);
 });
 
-show('custom');
+show(location.hash.slice(1)||'glitter');
 
 /* ========= ฟอร์มสั่งทำ ========= */
 const state={count:null,flower:[],paper:null,inner:null,pearl:null,handle:null,crown:null,butterfly:false,bow:null,card:null,light:false,stick:false,minibow:false,fluffy:null,bag:null,delivery:null};
