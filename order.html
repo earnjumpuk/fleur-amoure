@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สั่งทำช่อ Glitter | Fleur Amoure Bangkok</title>
+<meta name="description" content="ดอกไม้ประดิษฐ์ดีไซน์พิเศษ ช่อ Glitter, flower box, ช่อเงิน ช่วงปกติรอของ 2–5 วัน ช่วงเทศกาลแนะนำสั่งล่วงหน้า 7–14 วัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111; --muted:#6b6b6b; --line:#111; --soft:#f4f1ee; --accent:#7a1f2b; --bg:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Noto Sans Thai','Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.7;-webkit-text-size-adjust:100%}
+  .page{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* header */
+  header{padding:34px 24px 0;text-align:center}
+  .logo{display:inline-block;text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:30px;letter-spacing:.5px;line-height:1}
+  .logo small{display:block;font-style:normal;font-family:'Noto Sans Thai',sans-serif;font-size:8px;letter-spacing:5px;margin-top:6px;color:var(--muted)}
+  .logo img{height:38px;margin:0 auto}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding:22px 0 18px;border-bottom:1px solid var(--line);margin:0 0 0}
+  nav a{font-size:12px;text-decoration:none;padding:2px 0;border-bottom:1px solid transparent;cursor:pointer}
+  nav a.active{border-color:var(--ink)}
+  main{flex:1;padding:26px 24px 40px}
+
+  h1{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+  .lead{font-size:12px;margin-bottom:26px;line-height:1.9}
+  .lead b{font-weight:500}
+
+  /* gallery */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px}
+  .pair figure{text-align:center}
+  .pair figcaption{font-size:12px;margin-top:10px}
+  .pair a{text-decoration:none}
+  .ph{width:100%;aspect-ratio:153/189;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#a39b94;font-size:11px;text-align:center;padding:8px}
+  .ph.tall{aspect-ratio:3/4}
+  .ph.wide{aspect-ratio:398/707}
+  .ph[style*="url"]{color:transparent}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:34px}
+  .grid .ph{aspect-ratio:4/5}
+  .section-title{font-size:14px;font-weight:500;text-transform:uppercase;text-align:center;margin:10px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
+  .envelope{margin:6px -12px 10px}
+  .btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:0;padding:13px 26px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;text-align:center}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+  .btn.line{background:#06c755}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .center{text-align:center}
+
+  /* home */
+  .hero{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:34px}
+  .hero .pill{background:#000;color:#fff;text-decoration:none;font-size:12px;padding:3px 14px;border-radius:20px;margin-top:4px}
+  .hero a:last-child{width:46%;display:block}
+  .hero .ph{aspect-ratio:153/193}
+  .best{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .best .item{text-decoration:none;display:block}
+  .best .ph{aspect-ratio:116/143}
+  .best .nm{font-size:11px;line-height:1.5;margin-top:8px}
+  .best .pr{font-size:11px;text-align:right;margin-top:6px}
+  h2.section-title{scroll-margin-top:12px}
+
+  /* booking */
+  .steps{display:flex;gap:6px;margin:0 0 22px}
+  .steps i{flex:1;height:3px;background:#e4dfda}
+  .steps i.on{background:var(--ink)}
+  .q{font-size:13px;font-weight:500;margin:0 0 4px}
+  .req{color:#c0392b;font-size:10px;font-weight:400;margin-left:6px}
+  .hint{font-size:11px;color:var(--muted);margin-bottom:12px}
+  .chips{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 10px;margin-bottom:26px}
+  .chip{border:0;border-radius:999px;background:#ececec;color:var(--ink);padding:9px 0;font:inherit;font-size:13px;cursor:pointer;text-align:center}
+  .chip.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+  .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+  .sw{border:0;background:none;font:inherit;font-size:12px;text-align:center;cursor:pointer;padding:0}
+  /* สีกระดาษ: ช่องเล็ก เรียงแถวเดียว */
+  .swatches.row{display:flex;gap:6px}
+  .swatches.row .sw{flex:1 1 0;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.5px;line-height:1.35;text-transform:uppercase;white-space:nowrap}
+  .sw .dot,.sw .ph{border-radius:12px}
+  .sw .ph{aspect-ratio:115/143;border:2px solid transparent}
+  .sw.sel .ph{border-color:var(--ink)}
+  .sw .dot{display:block;width:100%;aspect-ratio:115/143;border:2px solid transparent;position:relative;background-clip:padding-box}
+  .sw.sel .dot{border-color:var(--ink)}
+  .sw span.l{display:block;margin-top:6px}
+  .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+  .ctl .link{background:none;border:0;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:8px 0}
+  #custom h1{font-size:17px;font-weight:400;letter-spacing:.3px;margin:6px 0 6px}
+  #custom .note3{color:var(--ink);font-size:11.5px;margin:0 0 26px}
+  .step[data-step="3"] .ptitle{margin-bottom:22px;font-weight:400}
+  .pdiv{border-top:1px solid var(--ink);margin:0 -6px 24px}
+  .pgroup.a .pnote{width:100px}.pgroup.a .pnote .circ{width:100px;height:100px}
+  .pgroup.b .pnote{width:118px}.pgroup.b .pnote .circ{width:118px;height:118px}
+  .pgroup{margin-bottom:26px}
+  .ctl{margin-top:34px}
+  .ctl .btn[data-next]{background:none;color:var(--ink);padding:8px 0;font-size:14px;text-transform:uppercase;letter-spacing:.3px}
+  .ctl .link{text-decoration:none;text-transform:uppercase;font-size:14px;letter-spacing:.3px}
+  .ptitle{font-size:14px;font-weight:500;margin:0 0 14px;display:flex;gap:8px;align-items:baseline}
+  .ptitle:before{content:'•'}
+  .pgroup{display:flex;gap:14px;align-items:flex-start;margin-bottom:30px}
+  .pgroup .opts{flex:1;min-width:0;display:grid;gap:8px}
+  .pgroup.a .opts{grid-template-columns:repeat(3,1fr)}
+  .pgroup.b .opts{grid-template-columns:repeat(2,1fr)}
+  .pt{border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:center;color:var(--ink)}
+  .pt .ph{aspect-ratio:119/140;border-radius:12px;border:2px solid transparent;background-color:var(--soft)}
+  .pgroup.b .pt .ph{aspect-ratio:147/188}
+  .pt.sel .ph{border-color:var(--ink)}
+  .pt .l{display:block;margin-top:8px;font-size:11px}
+  .pgroup.a .pt .l{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.5px;text-transform:uppercase;white-space:nowrap}
+  .pnote{width:112px;flex:none;position:relative;text-align:center}
+  .pnote .hw{font-family:'Noto Sans Thai',sans-serif;font-style:normal;font-weight:400;color:#555;font-size:13px;line-height:1.35;margin-bottom:6px;min-height:36px}
+  .pnote .circ{width:112px;height:112px;border-radius:50%;background-color:var(--soft)}
+  .pnote .arr{position:absolute;left:-4px;top:30px}
+  .ot{border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:center;color:var(--ink);min-width:0}
+  .ot .ph{border-radius:10px;border:2px solid transparent;background-color:var(--soft)}
+  .ot.sel .ph{border-color:var(--ink)}
+  .ot .l{display:block;margin-top:6px;font-size:10.5px;line-height:1.35}
+  .sec{margin-bottom:26px}
+  .sec .row{display:grid;gap:8px}
+  .sec .c3{grid-template-columns:repeat(3,1fr)}
+  .sec .c2{grid-template-columns:repeat(2,1fr)}
+  .sec .c1{grid-template-columns:1fr}
+  .split{display:grid;gap:14px;align-items:start}
+  .split.s31{grid-template-columns:3fr 1fr}
+  .split.s32{grid-template-columns:3fr 2fr}
+  .sq .ph{aspect-ratio:1/1}
+  .tall .ph{aspect-ratio:86/102}
+  .warn{color:#8b1a2b;font-size:13px;margin:0 0 18px;display:flex;gap:8px}
+  .warn:before{content:'•'}
+  .refhead{font-size:13px;margin:18px 0 0;text-align:center}
+  .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .refs .ph{aspect-ratio:86/101;border-radius:10px}
+  .refs span.l{display:block;margin-top:6px;font-size:10px;text-align:center}
+  .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;max-width:330px;margin:6px auto 24px}
+  .cardgrid .ot .ph{aspect-ratio:133/80;border-radius:8px;border:2px solid transparent;background-color:#fff;box-shadow:0 0 0 1px #eee}
+  .cardgrid .ot .l{font-size:11px;margin-top:8px}
+  .cardgrid .ot .l i{display:block;font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px}
+  .radios{display:flex;gap:18px;margin:4px 0 12px;font-size:13px}
+  .radios label{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .radios input{accent-color:#111;width:16px;height:16px}
+  .swatches:not(.row){align-items:start}
+  .swatches:not(.row) .sw{align-self:start}
+  .illus{grid-column:2 / 4;display:flex;justify-content:center;align-items:flex-start;align-self:start}
+  .illus img{display:block;width:100%;max-width:230px;height:auto}
+  .sw,.pt,.chip,.ot,.pillo{transition:opacity .15s}
+  .sw.dim,.pt.dim,.chip.dim,.pillo.dim{opacity:.45}
+  /* สีกระดาษสาด้านใน: ภาพประกอบซ้าย + ช่องสีขวา 3+2 */
+  .innerwrap{display:flex;gap:12px;align-items:flex-start;margin:10px 0 28px}
+  .inner-illus{width:36%;max-width:170px;flex:none;height:auto;display:block}
+  .swatches.inner{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin:0;align-items:start}
+  .swatches.inner .sw{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.5px;line-height:1.35;text-transform:uppercase;white-space:nowrap;min-width:0}
+  .swatches.inner .dot{aspect-ratio:86/102}
+  .pills.wrap{flex-wrap:wrap;justify-content:flex-start;margin:6px 0 6px}
+  .pillo:disabled{opacity:.35;cursor:not-allowed}
+  .dgroup{margin-top:10px}
+  .ot.lock{opacity:.3!important}
+  .quota{background:var(--soft);padding:10px 14px;font-size:12px;line-height:1.7;margin:0 0 20px;border-radius:10px}
+  .quota b{font-weight:500}
+  .quota .warnmsg{display:block;color:#8b1a2b;margin-top:2px}
+  .ot.dim{opacity:.45}
+  .ot:disabled{opacity:.35;cursor:not-allowed}
+  .ptitle.sm{font-size:13px;margin:0 0 10px;line-height:1.45;font-weight:400}
+  .deco-h{font-size:16px;font-weight:400;text-align:center;margin:6px 0 8px;letter-spacing:.2px}
+  /* หน้าของตกแต่ง: ซ้าย ~2/3 | ขวา ~1/3 ตามสัดส่วนใน Figma */
+  .decor{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;align-items:start;margin-bottom:10px}
+  .decor .dleft,.decor .dtop,.decor .dright{display:contents}
+  .decor .ptitle{min-height:2.9em}
+  .decor .ot .ph{aspect-ratio:1/1!important;width:100%}
+  .dtop{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .dlight{display:block;width:100%}
+  .dlight .ph{display:block;aspect-ratio:1/1}
+  .dstick{display:block;width:100%}
+  .dstick .ph{display:block;aspect-ratio:1/1}
+  .dtop .ptitle{min-height:2.9em}
+  .dfluffy{margin-top:8px}
+  .dbag{margin-top:26px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .frow{max-width:220px;margin:0 auto}
+  .dfluffy .ptitle,.dbag .ptitle{justify-content:center}
+  .dfluffy .hint{text-align:center}
+  .frow .ot .ph{display:block;aspect-ratio:1/1;width:100%}
+  .dmini{margin-bottom:0}
+  .bagimg{width:100%;aspect-ratio:148/175;border-radius:12px}
+  .dbag .hw2{text-align:left;margin-top:10px}
+  .dbag .pills{justify-content:flex-start;margin-top:8px}
+  .hw2{font-family:'Noto Sans Thai',sans-serif;font-style:normal;font-weight:400;color:#555;font-size:12px;line-height:1.4;margin-top:8px;text-align:center}
+  .pillo{border:0;border-radius:999px;background:#ececec;color:var(--ink);padding:8px 22px;font:inherit;font-size:13px;cursor:pointer}
+  .pillo.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+  .pills{display:flex;gap:10px;justify-content:center;margin-top:10px}
+  .split.s53{grid-template-columns:5fr 3fr}
+  .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:14px;margin-bottom:12px;cursor:pointer;font-size:13px}
+  .opt input{accent-color:#111;width:18px;height:18px}
+  .opt .pr{margin-left:auto;color:var(--accent);font-weight:500}
+  .opt.addon{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:10px 12px}
+  .opt.addon .ph{grid-column:1 / -1;aspect-ratio:4/3}
+  label.f{display:block;font-size:12px;margin:0 0 14px}
+  label.f span{display:block;margin-bottom:4px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid var(--ink);border-radius:0;padding:10px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  .f textarea{min-height:88px;resize:vertical}
+  .err{color:#c0392b;font-size:12px;min-height:18px;margin-top:6px}
+  .summary{background:var(--soft);padding:14px 16px;font-size:12px;white-space:pre-line;margin:6px 0 16px}
+  .hidden{display:none!important}
+
+  /* footer */
+  footer{background:#000;color:#fff;padding:24px 24px 30px}
+  footer .logo{color:#fff;font-size:22px}
+  footer .logo small{color:#bbb;font-size:6px;letter-spacing:4px}
+  .fgrid{display:grid;grid-template-columns:70px 1fr 1fr;gap:12px 14px;font-size:10px;text-transform:uppercase;margin-top:22px;align-items:start}
+  .fgrid a{color:#fff}
+  .fgrid .loc{grid-column:3 / 4}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <a class="logo" href="order.html" aria-label="Fleur Amoure Bangkok">
+    <img src="assets/logo.png" alt="Fleur Amoure Bangkok" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'Fleur AMOURE’<small>BANGKOK</small>'}))">
+  </a>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+
+  <!-- ============ ช่อ Glitter ============ -->
+
+  <!-- ============ flower box ============ -->
+
+  <!-- ============ ช่อเงิน ============ -->
+
+  <!-- ============ สั่งทำ (Custom) ============ -->
+  <section id="custom" data-view class="hidden">
+    <h1 class="center">How to Booking</h1>
+    <p class="hint center" style="margin-top:-6px">สั่งทำ (Custom) เฉพาะช่อ Glitter</p>
+    <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <form id="form" novalidate>
+
+      <!-- step 1 -->
+      <div class="step" data-step="1">
+        <p class="q">เลือกจำนวนดอก <span class="req">*จำเป็น</span></p>
+        <div class="chips" id="counts"></div>
+
+        <p class="q">เลือกสีดอก ขาว/แดง/ชมพู/น้ำเงิน/ม่วง/ฟ้า/ดำ <span class="req">*จำเป็น</span></p>
+        <p class="hint">note : ลูกค้าสามารถเลือกสีหรือคละสีได้ไม่เกิน 2 สี<br>Customers can choose or mix colors, up to two colors.</p>
+        <div class="swatches" id="flowerColors"></div>
+        <p class="err" id="err1"></p>
+        <div class="ctl"><span></span><button type="button" class="btn" data-next>next</button></div>
+      </div>
+
+      <!-- step 2 -->
+      <div class="step hidden" data-step="2">
+        <p class="q">เลือกสีกระดาษ <span class="req">*จำเป็น</span></p>
+        <div class="swatches row" id="paperColors"></div>
+        <p class="q">เลือกสีกระดาษสาด้านใน <span class="req">*จำเป็น</span></p>
+        <div class="innerwrap">
+          <img class="inner-illus" src="assets/inner-illus.png" alt="" onerror="this.remove()">
+          <div class="swatches inner" id="innerColors"></div>
+        </div>
+        <p class="err" id="err2"></p>
+        <div class="ctl"><button type="button" class="link" data-back>back</button><button type="button" class="btn" data-next>next</button></div>
+      </div>
+
+      <!-- step 3 -->
+      <div class="step hidden" data-step="3">
+        <p class="hint note3" style="text-align:center">***หน้านี้ลูกค้าสามารถแอดเพิ่มหรือไม่แอดก็ได้</p>
+        <p class="hint center" id="addonNote" hidden></p>
+
+        <p class="ptitle"><span>เลือกกระดาษมุก <span id="priceA">+20 บาท</span></span></p>
+        <div class="pgroup a">
+          <div class="opts">
+            <button type="button" class="pt" data-group="pearl" data-val="white / ขาว"><span class="ph" data-img="pearl-white.jpg"></span><span class="l">white / ขาว</span></button>
+            <button type="button" class="pt" data-group="pearl" data-val="black / ดำ"><span class="ph" data-img="pearl-black.jpg"></span><span class="l">black / ดำ</span></button>
+            <button type="button" class="pt" data-group="pearl" data-val="pink / ชมพู"><span class="ph" data-img="pearl-pink.jpg"></span><span class="l">pink / ชมพู</span></button>
+          </div>
+          <div class="pnote">
+            <div class="hw">กระดาษมุก</div>
+            <svg class="arr" viewBox="0 0 40 50" width="30" height="40" aria-hidden="true"><path d="M30 2 C8 14 6 32 14 46 M14 46 l-1-9 M14 46 l8-5" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <div class="circ" data-img="pearl-note.jpg" style="background-size:cover;background-position:center"></div>
+          </div>
+        </div>
+
+        <div class="pdiv"></div>
+        <p class="ptitle"><span>เลือกด้านจับ <span id="priceB">/ +30 บาท</span></span></p>
+        <div class="pgroup b">
+          <div class="opts">
+            <button type="button" class="pt" data-group="handle" data-val="1"><span class="ph" data-img="handle-1.jpg"></span><span class="l">ด้านจับ 1</span></button>
+            <button type="button" class="pt" data-group="handle" data-val="2"><span class="ph" data-img="handle-2.jpg"></span><span class="l">ด้านจับ 2</span></button>
+          </div>
+          <div class="pnote">
+            <div class="hw">ด้านจับแบบ<br>ราคาเริ่มต้น</div>
+            <svg class="arr" viewBox="0 0 40 50" width="30" height="40" aria-hidden="true" style="left:auto;right:-10px;top:34px;transform:scaleX(-1)"><path d="M30 2 C8 14 6 32 14 46 M14 46 l-1-9 M14 46 l8-5" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <div class="circ" data-img="handle-note.jpg" style="background-size:cover;background-position:center"></div>
+          </div>
+        </div>
+        <div class="ctl"><button type="button" class="link" data-back>back</button><button type="button" class="btn" data-next>next</button></div>
+      </div>
+
+      <!-- step 4 -->
+      <div class="step hidden" data-step="4">
+        <p class="hint" style="text-align:center">***หน้านี้ลูกค้าสามารถแอดเพิ่มหรือไม่แอดก็ได้</p>
+        <div class="quota" id="decorQuota"></div>
+
+        <div class="split s31 sec">
+          <div>
+            <p class="ptitle"><span>มงกุฎ : เล็ก (ฟรี)/กลาง +20 /ใหญ่ +50</span></p>
+            <div class="row c3 tall">
+              <button type="button" class="ot" data-group="crown" data-val="small"><span class="ph" data-img="crown-small.jpg"></span><span class="l">เล็ก (ฟรี)</span></button>
+              <button type="button" class="ot" data-group="crown" data-val="medium"><span class="ph" data-img="crown-medium.jpg"></span><span class="l">กลาง +20</span></button>
+              <button type="button" class="ot" data-group="crown" data-val="large"><span class="ph" data-img="crown-large.jpg"></span><span class="l">ใหญ่ +50</span></button>
+            </div>
+          </div>
+          <div>
+            <p class="ptitle"><span>ผีเสื้อ</span></p>
+            <div class="row c1 tall">
+              <button type="button" class="ot" data-group="butterfly" data-val="yes"><span class="ph" data-img="butterfly.jpg"></span><span class="l">เลือก</span></button>
+            </div>
+          </div>
+        </div>
+
+        <p class="warn">โบว์บนช่อเลือกได้แต่แบบเดียว ******</p>
+        <p class="hint" id="bowPick" style="margin:-8px 0 18px 14px">ยังไม่ได้เลือกโบว์ (ไม่เลือกก็ได้)</p>
+
+        <div class="split s32 sec">
+          <div>
+            <p class="ptitle"><span>โบว์เล็ก(บนช่อ) : ขาว/ดำ/แดง</span></p>
+            <div class="row c3 sq">
+              <button type="button" class="ot" data-group="bow" data-val="โบว์เล็ก สีดำ"><span class="ph" data-img="bow-small-black.jpg"></span><span class="l">ดำ</span></button>
+              <button type="button" class="ot" data-group="bow" data-val="โบว์เล็ก สีขาว"><span class="ph" data-img="bow-small-white.jpg"></span><span class="l">ขาว</span></button>
+              <button type="button" class="ot" data-group="bow" data-val="โบว์เล็ก สีแดง"><span class="ph" data-img="bow-small-red.jpg"></span><span class="l">แดง</span></button>
+            </div>
+          </div>
+          <div>
+            <p class="ptitle"><span>โบว์เล็ก dior : +20</span></p>
+            <div class="row c2 sq">
+              <button type="button" class="ot" data-group="bow" data-val="โบว์เล็ก dior สีเบจ" data-price="20"><span class="ph" data-img="bow-dior-beige.jpg"></span><span class="l">เบจ +20</span></button>
+              <button type="button" class="ot" data-group="bow" data-val="โบว์เล็ก dior สีดำ" data-price="20"><span class="ph" data-img="bow-dior-black.jpg"></span><span class="l">ดำ +20</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <p class="ptitle"><span>โบว์ใหญ่(บนช่อ): ขาว/ดำ/แดง</span></p>
+          <div class="row c3 sq" style="max-width:300px">
+            <button type="button" class="ot" data-group="bow" data-val="โบว์ใหญ่ สีขาว"><span class="ph" data-img="bow-large-white.jpg"></span><span class="l">ขาว</span></button>
+            <button type="button" class="ot" data-group="bow" data-val="โบว์ใหญ่ สีดำ"><span class="ph" data-img="bow-large-black.jpg" style="background-color:#161616"></span><span class="l">ดำ</span></button>
+            <button type="button" class="ot" data-group="bow" data-val="โบว์ใหญ่ สีแดง"><span class="ph" data-img="bow-large-red.jpg" style="background-color:#8b1a2b"></span><span class="l">แดง</span></button>
+          </div>
+          <p class="refhead">ตัวอย่างโบว์แต่ละแบบ</p>
+          <div class="refs">
+            <div><div class="ph" data-img="ref-large.jpg"></div><span class="l">โบว์ใหญ่</span></div>
+            <div><div class="ph" data-img="ref-small.jpg"></div><span class="l">โบว์เล็ก</span></div>
+            <div><div class="ph" data-img="ref-dior.jpg"></div><span class="l">โบว์ DIOR</span></div>
+          </div>
+        </div>
+
+        <div class="ctl"><button type="button" class="link" data-back>back</button><button type="button" class="btn" data-next>next</button></div>
+      </div>
+
+      <!-- step 5 -->
+      <div class="step hidden" data-step="5">
+        <p class="hint" style="text-align:center">***หน้านี้ลูกค้าสามารถแอดเพิ่มหรือไม่แอดก็ได้</p>
+        <p class="ptitle"><span>หากมีโน้ตสามารถแจ้งได้เลยค่ะ ฟรี เป็นแบบเขียน(ไทย/ENG)</span></p>
+        <p class="hint" style="color:var(--ink);font-size:12px">ลูกค้าสามารถให้ทางร้านเขียนให้ หรือ นำไปเขียนเองได้ (ร้านเขียนได้ไม่เกิน 3 บรรทัด)</p>
+
+        <div class="cardgrid">
+          <button type="button" class="ot" data-group="card" data-val="การ์ดเขียนฟรี"><span class="ph" data-img="card-blank.jpg"></span><span class="l">การ์ดเขียนฟรี</span></button>
+          <button type="button" class="ot" data-group="card" data-val="การ์ดฟรี (Thank you)"><span class="ph" data-img="card-thankyou.jpg"></span><span class="l">การ์ดฟรี</span></button>
+          <button type="button" class="ot" data-group="card" data-val="การ์ดพิมพ์ (+5 บาท)"><span class="ph" data-img="card-print.jpg"></span><span class="l">การ์ดพิมพ์ +5฿<br>ประโยคยาวได้</span></button>
+          <button type="button" class="ot" data-group="card" data-val="การ์ดฟรี HAPPY BIRTHDAY"><span class="ph" data-img="card-birthday.jpg"></span><span class="l">การ์ดฟรี<i>HAPPY BIRTHDAY</i></span></button>
+          <button type="button" class="ot" data-group="card" data-val="การ์ดฟรี CONGRATULATIONS"><span class="ph" data-img="card-congrats.jpg"></span><span class="l">การ์ดฟรี<i>CONGRATULATIONS</i></span></button>
+        </div>
+
+        <p class="q">ข้อความในการ์ด</p>
+        <div class="radios">
+          <label><input type="radio" name="writeMode" value="shop" checked> ให้ทางร้านเขียนให้</label>
+          <label><input type="radio" name="writeMode" value="self"> นำไปเขียนเอง</label>
+        </div>
+        <label class="f" id="cardmsgWrap"><textarea name="cardmsg" placeholder="พิมพ์ข้อความ (ไทย/ENG) ร้านเขียนได้ไม่เกิน 3 บรรทัด"></textarea><span id="cardLimitNote" class="hint" style="display:block;margin:4px 0 0"></span></label>
+
+        <div class="ctl"><button type="button" class="link" data-back>back</button><button type="button" class="btn" data-next>next</button></div>
+      </div>
+
+      <!-- step 6 -->
+      <div class="step hidden" data-step="6">
+        <h2 class="deco-h">เลือกของตกแต่ง</h2>
+        <p class="hint note3" style="text-align:center">***หน้านี้ลูกค้าสามารถแอดเพิ่มหรือไม่แอดก็ได้</p>
+
+        <div class="decor">
+          <!-- ซ้าย: ไฟ + ไม้ปักการ์ด / ห่อฟู -->
+          <div class="dleft">
+            <div class="dtop">
+              <div>
+                <p class="ptitle sm"><span>เพิ่มไฟ +20<br>(มี 3 โหมด)</span></p>
+                <button type="button" class="ot dlight" data-group="light" data-val="yes"><span class="ph" data-img="deco-light.jpg"></span></button>
+              </div>
+              <div>
+                <p class="ptitle sm"><span>ไม้ปักการ์ด +10</span></p>
+                <button type="button" class="ot dstick" data-group="stick" data-val="yes"><span class="ph" data-img="deco-stick.jpg"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ขวา: โบว์จิ๋ว / ถุงกระดาษ -->
+          <div class="dright">
+            <div class="dmini">
+              <p class="ptitle sm"><span id="miniTitle">โบว์จิ๋วรอบช่อ</span></p>
+              <button type="button" class="ot" data-group="minibow" data-val="yes" style="width:100%"><span class="ph" data-img="deco-minibow.jpg" style="aspect-ratio:148/175"></span></button>
+              <p class="hw2">โบว์ด้านล่าง<br>ร้านแมทให้ตามช่อ</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dfluffy">
+          <p class="ptitle sm"><span>ชอบฟูๆ สามารถห่อเพิ่มชั้นได้ ชั้นละ 50฿</span></p>
+          <div class="frow">
+            <button type="button" class="ot" data-group="fluffy" data-val="ช่อปกติ"><span class="ph" data-img="fluffy-normal.jpg"></span><span class="l">ช่อปกติ</span></button>
+            <button type="button" class="ot" data-group="fluffy" data-val="เพิ่มฟู 1 ชั้น"><span class="ph" data-img="fluffy-1.jpg"></span><span class="l">ช่อเพิ่มฟู 1 ชั้น<br>(+50฿)</span></button>
+          </div>
+          <p class="hint" style="margin-top:8px">ต้องการเพิ่มมากกว่า 1 ชั้น แจ้งในหมายเหตุได้ค่ะ (ชั้นละ 50฿)</p>
+        </div>
+        <div class="dbag">
+          <p class="ptitle sm"><span>ถุงกระดาษ 40฿</span></p>
+          <div class="frow">
+            <button type="button" class="ot" data-group="bag" data-val="สีขาว"><span class="ph" data-img="deco-bag-white.jpg"></span><span class="l">ถุงสีขาว</span></button>
+            <button type="button" class="ot" data-group="bag" data-val="สีดำ"><span class="ph" data-img="deco-bag-black.jpg"></span><span class="l">ถุงสีดำ</span></button>
+          </div>
+        </div>
+
+        <div class="ctl"><button type="button" class="link" data-back>back</button><button type="button" class="btn" data-next>next</button></div>
+      </div>
+
+      <!-- step 7 -->
+      <div class="step hidden" data-step="7">
+        <p class="q">วิธีรับสินค้า <span class="req">*จำเป็น</span></p>
+        <div class="pills wrap" id="deliveryPills">
+          <button type="button" class="pillo dm" data-sg="delivery" data-val="pickup">รับหน้าร้าน</button>
+          <button type="button" class="pillo dm" data-sg="delivery" data-val="mass">ส่งแมส</button>
+          <button type="button" class="pillo dm" data-sg="delivery" data-val="rider">เรียกรถมารับเอง</button>
+          <button type="button" class="pillo dm" data-sg="delivery" data-val="ems" id="emsBtn">ส่งไปรษณีย์ EMS</button>
+        </div>
+        <p class="hint" id="deliveryNote" style="margin-top:8px"></p>
+
+        <div class="dgroup hidden" data-for="pickup">
+          <p class="hint">รับหน้าร้าน พิกัดร้านลาดพร้าว 76 (ไม่มีค่าส่ง)</p>
+          <label class="f"><span>ชื่อ *</span><input name="p_name" autocomplete="name"></label>
+          <label class="f"><span>เบอร์โทร *</span><input name="p_phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+        </div>
+
+        <div class="dgroup hidden" data-for="rider">
+          <p class="hint">ลูกค้าเรียกรถ (เช่น Grab / Lalamove / Bolt) มารับสินค้าที่ร้านลาดพร้าว 76 เอง (ไม่มีค่าส่งจากร้าน)</p>
+          <label class="f"><span>ชื่อ *</span><input name="r_name" autocomplete="name"></label>
+          <label class="f"><span>เบอร์โทร *</span><input name="r_phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+          <label class="f"><span>เวลาที่รถจะมารับ *</span><input name="r_time" type="time"></label>
+        </div>
+
+        <div class="dgroup hidden" data-for="mass">
+          <p class="hint">ส่งแมสในกรุงเทพและปริมณฑล ค่าส่งคิดตามจริง ร้านจะแจ้งอีกครั้ง</p>
+          <p class="hint" style="color:#c0392b">*กรณีต้องการรับสินค้าก่อนเวลาร้านเปิด (ก่อน 10:00 น.) รบกวนลูกค้าเลือก "เรียกรถมารับเอง" และเรียกรถมารับด้วยตนเองค่ะ</p>
+          <label class="f"><span>ชื่อ *</span><input name="m_name" autocomplete="name"></label>
+          <label class="f"><span>เวลาเรียกรถ * <small style="color:var(--muted)">(ส่งได้ตั้งแต่ 10:00–23:00 น.)</small></span><input name="m_time" type="time" min="10:00" max="23:00"></label>
+          <label class="f"><span>สถานที่ส่ง *</span><textarea name="m_place" placeholder="ชื่อสถานที่ / ที่อยู่ที่ให้แมสไปส่ง"></textarea></label>
+          <label class="f"><span>แชร์โลเคชัน (ไม่บังคับ)</span><input name="m_loc" type="url" inputmode="url" placeholder="วางลิงก์ Google Maps หรือลิงก์แชร์โลเคชัน"></label>
+        </div>
+
+        <div class="dgroup hidden" data-for="ems">
+          <p class="hint">ส่งไปรษณีย์ EMS กรุณาแจ้งที่อยู่จัดส่งแบบละเอียด</p>
+          <label class="f"><span>ชื่อผู้รับ *</span><input name="e_name" autocomplete="name"></label>
+          <label class="f"><span>ที่อยู่จัดส่ง *</span><textarea name="e_addr" placeholder="บ้านเลขที่ หมู่บ้าน/อาคาร ซอย ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด"></textarea></label>
+          <label class="f"><span>รหัสไปรษณีย์ *</span><input name="e_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="เช่น 10230"></label>
+        </div>
+
+        <label class="f"><span>วันที่ต้องการรับงาน *<br><small style="color:var(--muted)">ใช้เวลาทำประมาณ 2–3 วัน เลือกวันรับได้ตั้งแต่ 2 วันขึ้นไป | ช่วงเทศกาลแนะนำล่วงหน้า 7–14 วันขึ้นไป (ไม่รวมวันจัดส่ง)<br>รับของวันถัดไป (งานด่วน) ไม่เกิน 30 ดอก +100 บาท | เกิน 30 ดอก +200 บาท</small></span><input name="date" type="date"></label>
+        <p class="hint" id="rushNote" style="margin-top:-6px;color:#c0392b"></p>
+        <label class="f"><span>หมายเหตุเพิ่มเติม</span><textarea name="note"></textarea></label>
+
+        <p class="q">สรุปออเดอร์</p>
+        <div class="summary" id="summary"></div>
+        <p class="hint">กดปุ่มด้านล่างเพื่อเปิด LINE ร้านพร้อมข้อความออเดอร์ แล้วกดส่งในแชท ข้อความจะส่งไปที่ LINE ร้านและทางร้านจะแจ้งเลขบัญชีกลับทางแชท</p>
+        <p class="err" id="err4"></p>
+        <div class="ctl" style="flex-wrap:wrap;gap:10px">
+          <button type="button" class="link" data-back>back</button>
+          <button type="submit" class="btn line">ส่งออเดอร์ทาง LINE</button>
+        </div>
+        <p class="center" style="margin-top:10px"><button type="button" class="link" id="copyBtn" style="background:none;border:0;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">คัดลอกข้อความออเดอร์</button></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <img src="assets/logo-white.png" alt="Fleur Amoure Bangkok" style="height:25px;width:auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo',innerHTML:'Fleur AMOURE’<small>BANGKOK</small>'}))">
+  <div class="fgrid">
+    <div>contact</div>
+    <div>ig:<a href="https://www.instagram.com/flo.ralbe/" target="_blank" rel="noopener">flo.ralbe</a><br><br>Line ID : <a href="https://line.me/R/ti/p/@097agqml" target="_blank" rel="noopener">@097agqml</a></div>
+    <div>ig:<a href="https://www.instagram.com/fleur_amoure.bkk/" target="_blank" rel="noopener">fleur_amoure.bkk</a><br><br>Line ID : <a href="https://line.me/R/ti/p/@113attgy" target="_blank" rel="noopener">@113attgy</a></div>
+    <div>Location</div>
+    <div class="loc" style="grid-column:2 / 4">พิกัดร้านลาดพร้าว 76</div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* ========= ตั้งค่า ========= */
+// LINE Official Account ที่ใช้รับออเดอร์ (เปลี่ยนเป็น @113attgy ได้ถ้าต้องการ)
+const LINE_OA = '@097agqml';
+const COUNTS  = [1,3,5,7,10,14,20,30,40,50,70,100];
+// [ชื่อที่แสดง, สีสำรอง, ชื่อไฟล์]
+// รูปของแต่ละสีวางใน assets/colors/ ตั้งชื่อ  flower-white.jpg, paper-red.jpg, inner-pink.jpg ...
+const COLORS  = [
+  ['white / ขาว','#ffffff','white'],['red / แดง','#b3202e','red'],['pink / ชมพู','#f3a6bd','pink'],
+  ['blue / น้ำเงิน','#1f3a8a','blue'],['purple / ม่วง','#7b4fa3','purple'],['cyan / ฟ้า','#8ecdf0','lightblue'],['black / ดำ','#111111','black']
+];
+
+/* ========= รูปภาพ: ถ้ามีไฟล์ใน assets/ จะแสดงให้อัตโนมัติ ========= */
+document.querySelectorAll('[data-img]').forEach(el=>{
+  const src='assets/'+el.dataset.img, im=new Image();
+  im.onload=()=>{el.style.backgroundImage='url("'+src+'")';el.textContent='';};
+  im.src=src;
+});
+
+/* ========= สลับหน้า ========= */
+const views=[...document.querySelectorAll('[data-view]')];
+function show(id){
+  if(!views.some(v=>v.id===id)) id='home';
+  views.forEach(v=>v.classList.toggle('hidden',v.id!==id));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===id));
+  window.scrollTo({top:0});
+}
+addEventListener('hashchange',()=>show('custom'));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]'); if(!a) return;
+  e.preventDefault(); history.pushState(null,'','#'+a.dataset.go); show(a.dataset.go);
+});
+
+show('custom');
+
+/* ========= ฟอร์มสั่งทำ ========= */
+const state={count:null,flower:[],paper:null,inner:null,pearl:null,handle:null,crown:null,butterfly:false,bow:null,card:null,light:false,stick:false,minibow:false,fluffy:null,bag:null,delivery:null};
+const stepEls=[...document.querySelectorAll('.step')];
+const bars=[...document.querySelectorAll('#steps i')];
+let cur=1;
+function go(n){
+  cur=n;
+  stepEls.forEach(s=>s.classList.toggle('hidden',+s.dataset.step!==n));
+  bars.forEach((b,i)=>b.classList.toggle('on',i<n));
+  if(n===3) renderAddons();
+  if(n===4){trimDecor();syncOt();}
+  if(n===6) renderDecor();
+  if(n===7) renderDelivery();
+  document.getElementById('custom').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function swatches(host,multi,key,only){
+  const list=only?only.map(id=>COLORS.find(c=>c[2]===id)):COLORS;
+  list.forEach(([name,hex,id])=>{
+    const b=document.createElement('button');b.type='button';b.className='sw';
+    b.innerHTML='<span class="dot" style="background:'+hex+';box-shadow:inset 0 0 0 1px #ddd"></span><span class="l">'+name+'</span>';
+    // ถ้ามีรูป assets/colors/<กลุ่ม>-<สี>.jpg (หรือ .png/.webp) ให้แสดงรูปแทนสีพื้น
+    (function tryImg(exts){
+      if(!exts.length) return;
+      const src='assets/colors/'+key+'-'+id+'.'+exts[0], im=new Image();
+      im.onload=()=>{const d=b.querySelector('.dot');d.style.background='url("'+src+'") center/cover no-repeat';};
+      im.onerror=()=>tryImg(exts.slice(1));
+      im.src=src;
+    })(['jpg','png','webp','jpeg']);
+    b.dataset.sg=key;b.dataset.val=name;
+    b.onclick=()=>{
+      if(multi){
+        const i=state[key].indexOf(name);
+        if(i>-1) state[key].splice(i,1);
+        else{ if(state[key].length>=2) state[key].shift(); state[key].push(name); }
+        paintSel();
+      }else{
+        state[key]=name;
+        paintSel();
+      }
+    };
+    host.appendChild(b);
+  });
+}
+swatches(document.getElementById('flowerColors'),true,'flower');
+// ภาพประกอบ BEST SELLER ในช่องว่างท้ายแถวสีดอก
+document.getElementById('flowerColors').insertAdjacentHTML('beforeend','<div class="illus"><img src="assets/best-seller.png" alt="Best seller" onerror="this.parentNode.remove()"></div>');
+// สีกระดาษ: ไม่มีสีม่วง/น้ำเงิน
+swatches(document.getElementById('paperColors'),false,'paper',['white','black','red','pink','lightblue']);
+swatches(document.getElementById('innerColors'),false,'inner',['white','black','red','pink','lightblue']);
+
+const countsHost=document.getElementById('counts');
+COUNTS.forEach(n=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;
+  b.dataset.sg='count';b.dataset.val=n;
+  b.onclick=()=>{state.count=n;paintSel();};
+  countsHost.appendChild(b);
+});
+
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(cur-1));
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{
+  if(cur===1){
+    if(!state.count||!state.flower.length){document.getElementById('err1').textContent='กรุณาเลือกจำนวนดอกและสีดอกอย่างน้อย 1 สี';return;}
+    document.getElementById('err1').textContent='';
+  }
+  if(cur===2){
+    if(!state.paper||!state.inner){document.getElementById('err2').textContent='กรุณาเลือกสีกระดาษและสีกระดาษสาด้านใน';return;}
+    document.getElementById('err2').textContent='';
+  }
+  go(cur+1);
+});
+
+const form=document.getElementById('form');
+/* วันที่ (เวลาท้องถิ่น): เลือกได้ตั้งแต่พรุ่งนี้ | พรุ่งนี้ = งานด่วน (ไม่เกิน 30 ดอก +100 / เกิน 30 ดอก +200) | ปกติ 2 วันขึ้นไป */
+function localISO(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+function dayISO(n){const t=new Date();t.setDate(t.getDate()+n);return localISO(t);}
+form.date.min=dayISO(1);
+function rushFee(){return (form.date.value&&form.date.value===dayISO(1))?(state.count>30?200:100):0;}
+function updateRushNote(){
+  const n=document.getElementById('rushNote'),f=rushFee();
+  n.textContent=f?'รับของวันถัดไป = งานด่วน +'+f+' บาท (รวมในยอดชำระแล้ว)':'';
+}
+form.date.addEventListener('change',()=>{updateRushNote();renderSummary();});
+
+/* กระดาษมุก: 1–5 ดอก ฟรี | 7–30 ดอก คิดตามราคา | 40 ดอกขึ้นไป ฟรี */
+function addonPrice(base){const n=state.count;return (n<=5||n>=40)?0:base;}
+function priceLabel(p){return p?'+'+p+' บาท':'ฟรี';}
+/* ราคาช่อ Glitter: [ราคา, ค่าส่ง] (ค่าส่ง null = ส่งแมสเท่านั้น) */
+const PRICES={1:[129,50],3:[199,50],5:[299,50],7:[329,50],10:[429,50],14:[529,50],20:[799,50],
+  30:[999,100],40:[1399,200],50:[1599,200],70:[2199,null],100:[3299,null]};
+/* สิทธิ์ตกแต่งฟรี (มงกุฎ / ผีเสื้อ / โบว์เล็ก / โบว์ใหญ่): 1–3 ดอก ฟรี 1 อย่าง | 5–10 ดอก ฟรี 2 อย่าง เพิ่มได้อีก 1 อย่าง +10 บาท | 14 ดอกขึ้นไป ฟรี 3 อย่าง */
+function decorRule(){const n=state.count||0;if(n<=3)return{free:1,max:1,extra:0};if(n<=10)return{free:2,max:3,extra:10};return{free:3,max:3,extra:0};}
+function decorItems(){return (state.crown==='small'?1:0)+(state.butterfly?1:0)+((state.bow&&state.bow.indexOf('dior')===-1)?1:0);}
+function decorExtraPrice(){const r=decorRule();return Math.max(0,decorItems()-r.free)*r.extra;}
+function trimDecor(){const r=decorRule();while(decorItems()>r.max){if(state.bow&&state.bow.indexOf('dior')===-1)state.bow=null;else if(state.butterfly)state.butterfly=false;else if(state.crown==='small')state.crown=null;else break;}}
+function addonSum(){return decorExtraPrice()+(state.pearl?addonPrice(20):0)+(state.handle?addonPrice(30):0)+(state.crown==='medium'?20:state.crown==='large'?50:0)+((state.bow&&state.bow.indexOf('dior')>-1)?20:0)+((state.card&&state.card.indexOf('พิมพ์')>-1)?5:0)+(state.light?20:0)+(state.stick?10:0)+(state.fluffy==='เพิ่มฟู 1 ชั้น'?50:0)+(state.bag?40:0)+(state.minibow?(miniBowPrice()||0):0);}
+function shipText(){const s=PRICES[state.count][1];return s===null?'ส่งแมสเท่านั้น (ค่าส่งคิดตามจริง)':s+' บาท (กรณีจัดส่ง)';}
+/* โบว์จิ๋วรอบช่อ: เพิ่มได้ตั้งแต่ 7 ดอก | 7–30 ดอก +20 | 40–50 ดอก +30 | 60 ดอกขึ้นไป +50 */
+function miniBowPrice(){const n=state.count;if(!n||n<7)return null;return n<=30?20:(n<=50?30:50);}
+function renderDecor(){
+  const p=miniBowPrice(),t=document.getElementById('miniTitle'),btn=document.querySelector('[data-group=minibow]');
+  if(p===null){state.minibow=false;btn.disabled=true;t.textContent='โบว์จิ๋วรอบช่อ (เพิ่มได้ตั้งแต่ช่อ 7 ดอกขึ้นไป)';}
+  else{btn.disabled=false;t.textContent='โบว์จิ๋วรอบช่อ +'+p+' บาท';}
+  syncOt();
+}
+const BOOLS=['butterfly','light','stick','minibow'];
+document.querySelectorAll('.ot').forEach(b=>b.dataset.sg=b.dataset.group);
+document.querySelectorAll('.pt').forEach(b=>b.dataset.sg='ph');
+/* ตัวเดียวทั้งเว็บ: เลือกแล้ว = กรอบดำ, ตัวเลือกอื่นในกลุ่มเดียวกัน = จางลง
+   (ปุ่มเปิด/ปิดแบบอันเดียว เช่น ผีเสื้อ ไฟ ไม้ปักการ์ด โบว์จิ๋ว ไม่มีตัวอื่นให้จาง) */
+function paintSel(){
+  document.querySelectorAll('[data-sg]').forEach(el=>{
+    const g=el.dataset.sg,v=el.dataset.val;
+    let sel=false,any=false,single=true;
+    if(g==='count'){sel=state.count===+v;any=!!state.count;}
+    else if(g==='flower'){sel=state.flower.indexOf(v)>-1;any=state.flower.length>0;}
+    else if(g==='ph'){sel=state[el.dataset.group]===v;any=!!state[el.dataset.group];}
+    else if(BOOLS.includes(g)){sel=!!state[g];single=false;}
+    else{sel=state[g]===v;any=!!state[g];}
+    el.classList.toggle('sel',sel);
+    el.classList.toggle('dim',single&&any&&!sel);
+  });
+}
+function syncOt(){
+  paintSel();
+  const r=decorRule(),k=decorItems();
+  document.querySelectorAll('.ot[data-group=crown],.ot[data-group=butterfly],.ot[data-group=bow]').forEach(b=>{
+    const g=b.dataset.group,v=b.dataset.val;
+    const counted=g==='crown'?state.crown==='small':g==='butterfly'?state.butterfly:(!!state.bow&&state.bow.indexOf('dior')===-1);
+    const addsOne=g==='crown'?(v==='small'&&!counted):g==='bow'?(v.indexOf('dior')===-1&&!counted):!counted;
+    b.classList.toggle('lock',addsOne&&k>=r.max);
+  });
+  const q=document.getElementById('decorQuota');
+  if(q){
+    let t='ช่อ <b>'+(state.count||'-')+' ดอก</b> ตกแต่งฟรีได้ <b>'+r.free+' อย่าง</b> (มงกุฎเล็ก / ผีเสื้อ / โบว์เล็ก / โบว์ใหญ่)';
+    if(r.extra) t+='<br>ต้องการเพิ่มอีก 1 อย่าง +'+r.extra+' บาท';
+    t+='<br><span style="color:var(--muted)">ของที่มีราคา (เช่น มงกุฎกลาง/ใหญ่ โบว์ dior) คิดเพิ่มตามราคา ไม่นับรวมในสิทธิ์ฟรี</span>';
+    t+='<br>เลือกแล้ว '+k+'/'+r.max+(k>r.free?' · อย่างที่ '+(r.free+1)+' คิด +'+r.extra+' บาท':(k===r.free?' · ใช้สิทธิ์ฟรีครบแล้ว':''));
+    t+=state.decorWarn?'<span class="warnmsg">'+state.decorWarn+'</span>':'';
+    q.innerHTML=t;
+  }
+  const bp=document.getElementById('bowPick');
+  if(bp) bp.textContent=state.bow?'เลือกแล้ว: '+state.bow+' (กดอันเดิมซ้ำเพื่อยกเลิก)':'ยังไม่ได้เลือกโบว์ (ไม่เลือกก็ได้)';
+  enforceCardLimit();
+}
+document.querySelectorAll('.ot').forEach(b=>b.addEventListener('click',()=>{
+  const g=b.dataset.group,v=b.dataset.val;
+  const prev=state[g],before=decorItems();
+  state.decorWarn='';
+  if(BOOLS.includes(g)) state[g]=!state[g];
+  else state[g]=state[g]===v?null:v;      // กดซ้ำเพื่อยกเลิก (โบว์เลือกได้แบบเดียวทั้งหน้า)
+  const r=decorRule();
+  if(decorItems()>r.max&&decorItems()>before){
+    state[g]=prev;                         // เกินสิทธิ์ ย้อนกลับ
+    state.decorWarn='ช่อ '+state.count+' ดอก เลือกของตกแต่งได้สูงสุด '+r.max+' อย่าง ถ้าจะเปลี่ยนให้กดอันที่เลือกไว้เพื่อยกเลิกก่อนค่ะ';
+  }
+  syncOt();
+}));
+function renderAddons(){
+  const free=addonPrice(1)===0;
+  document.getElementById('addonNote').textContent=free
+    ?'จำนวน '+state.count+' ดอก เลือกกระดาษมุกหรือด้านจับได้ฟรี'
+    :'จำนวน '+state.count+' ดอก คิดค่าบริการเพิ่มตามราคาด้านล่าง';
+  document.getElementById('priceA').textContent=priceLabel(addonPrice(20));
+  document.getElementById('priceB').textContent='/ '+priceLabel(addonPrice(30));
+  syncPearl();
+}
+function syncPearl(){paintSel();}
+document.querySelectorAll('.pt').forEach(b=>b.addEventListener('click',()=>{
+  const g=b.dataset.group;
+  state[g]=state[g]===b.dataset.val?null:b.dataset.val;   // กดซ้ำเพื่อยกเลิก
+  syncPearl();
+}));
+/* จำนวนบรรทัดที่ร้านเขียนให้: การ์ดพิมพ์ = ยาวได้ | HAPPY BIRTHDAY / CONGRATULATIONS = 2 บรรทัด | แบบอื่น = 3 บรรทัด */
+function cardLimit(){const c=state.card||'';if(c.indexOf('พิมพ์')>-1)return Infinity;if(c.indexOf('HAPPY BIRTHDAY')>-1||c.indexOf('CONGRATULATIONS')>-1)return 2;return 3;}
+function enforceCardLimit(){
+  const n=cardLimit(),ta=form.cardmsg;
+  if(n!==Infinity){const l=ta.value.split('\n');if(l.length>n)ta.value=l.slice(0,n).join('\n');}
+  ta.placeholder=n===Infinity?'พิมพ์ข้อความ (ไทย/ENG) การ์ดพิมพ์เขียนประโยคยาวได้':'พิมพ์ข้อความ (ไทย/ENG) ร้านเขียนได้ไม่เกิน '+n+' บรรทัด';
+  document.getElementById('cardLimitNote').textContent=n===2?'การ์ด HAPPY BIRTHDAY / CONGRATULATIONS เขียนเพิ่มได้ไม่เกิน 2 บรรทัด':'';
+}
+const th=s=>String(s).split(' / ').pop();
+const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(s||'-');};
+function orderText(){
+  const pp=x=>x?' +'+x:'';
+  const crown={small:'มงกุฎเล็ก',medium:'มงกุฎกลาง +20',large:'มงกุฎใหญ่ +50'}[state.crown];
+  let paper=th(state.paper)+' (สาด้านใน '+th(state.inner)+')';
+  if(state.pearl) paper+=' + มุก '+({white:'ขาว',black:'ดำ',pink:'ชมพู'}[state.pearl]||th(state.pearl))+pp(addonPrice(20));
+  if(state.handle) paper+=' + ด้านจับ แบบ '+state.handle+pp(addonPrice(30));
+  const d=[];
+  if(crown) d.push(crown);
+  if(state.butterfly) d.push('ผีเสื้อ');
+  if(state.bow) d.push(state.bow+(state.bow.indexOf('dior')>-1?' +20':''));
+  if(state.minibow) d.push('โบว์จิ๋วรอบช่อ'+pp(miniBowPrice()));
+  if(state.light) d.push('ไฟ +20');
+  if(state.stick) d.push('ไม้ปักการ์ด +10');
+  if(state.fluffy==='เพิ่มฟู 1 ชั้น') d.push('ห่อเพิ่มฟู 1 ชั้น +50');
+  if(state.bag) d.push('ถุงกระดาษ'+state.bag+' +40');
+  if(decorExtraPrice()) d.push('ตกแต่งเกินสิทธิ์ฟรี '+(decorItems()-decorRule().free)+' อย่าง +'+decorExtraPrice());
+  let card='ไม่เอา';
+  if(state.card){
+    const c=state.card.replace(/\s*\(\+5 บาท\)/,'');
+    const msg=form.writeMode.value==='self'?'นำไปเขียนเอง':(form.cardmsg.value.trim().replace(/\n/g,' / ')||'ไม่ระบุข้อความ')+' (ร้านเขียนให้)';
+    card=c+(c.indexOf('พิมพ์')>-1?' +5':'')+' : '+msg;
+  }
+  return [
+    '🌷 ออเดอร์ช่อ Glitter - Fleur Amoure',
+    '1. รุ่นสินค้า : '+state.count+' ดอก ('+PRICES[state.count][0]+' บาท)',
+    '2. สีดอกไม้ : '+state.flower.map(th).join(' + '),
+    '3. สีกระดาษ : '+paper,
+    '4. ของตกแต่ง : '+(d.length?d.join(', '):'ไม่เอา'),
+    '5. การ์ด : '+card
+  ];
+}
+/* ---------- สรุปยอด ---------- */
+function priceItems(){
+  const n=state.count,it=[],add=(l,a)=>it.push([l,a]);
+  add('ช่อ Glitter '+n+' ดอก (รวมของตกแต่งตามราคาช่อ)',PRICES[n][0]);
+  if(state.pearl) add('กระดาษมุก สี '+state.pearl,addonPrice(20));
+  if(state.handle) add('ด้านจับ แบบที่ '+state.handle,addonPrice(30));
+  if(state.crown) add('มงกุฎ'+({small:'เล็ก',medium:'กลาง',large:'ใหญ่'}[state.crown]),{small:0,medium:20,large:50}[state.crown]);
+  if(state.butterfly) add('ผีเสื้อ',0);
+  if(state.bow) add(state.bow,state.bow.indexOf('dior')>-1?20:0);
+  if(state.minibow) add('โบว์จิ๋วรอบช่อ',miniBowPrice()||0);
+  if(state.light) add('เพิ่มไฟ',20);
+  if(state.stick) add('ไม้ปักการ์ด',10);
+  if(state.fluffy==='เพิ่มฟู 1 ชั้น') add('ห่อเพิ่มฟู 1 ชั้น',50);
+  if(state.bag) add('ถุงกระดาษ '+state.bag,40);
+  if(decorExtraPrice()) add('ตกแต่งเพิ่มเกินสิทธิ์ฟรี '+(decorItems()-decorRule().free)+' อย่าง',decorExtraPrice());
+  if(state.card&&state.card.indexOf('พิมพ์')>-1) add('การ์ดพิมพ์',5);
+  if(rushFee()) add('งานด่วน (รับวันถัดไป)',rushFee());
+  return it;
+}
+function shipInfo(){
+  const d=state.delivery,f=PRICES[state.count][1];
+  if(d==='pickup') return {fee:0,text:'ไม่มี (รับหน้าร้าน)'};
+  if(d==='rider') return {fee:0,text:'ไม่มี (ลูกค้าเรียกรถมารับเอง)'};
+  if(d==='mass') return {fee:null,text:'ส่งแมส คิดตามจริง (ร้านแจ้งอีกครั้ง)'};
+  if(d==='ems') return f===null?{fee:null,text:'ช่อขนาดนี้ส่งแมสเท่านั้น'}:{fee:f,text:'ส่งไปรษณีย์ EMS '+f+' บาท'};
+  return {fee:null,text:'ยังไม่ได้เลือกวิธีรับสินค้า'};
+}
+function totals(){
+  const it=priceItems(),sub=it.reduce((x,y)=>x+y[1],0),sh=shipInfo();
+  return {it:it,sub:sub,sh:sh,total:sub+(typeof sh.fee==='number'?sh.fee:0)};
+}
+function summaryLines(){
+  const t=totals(),parts=t.it.filter(x=>x[1]>0).map(x=>x[1]);
+  if(typeof t.sh.fee==='number'&&t.sh.fee>0) parts.push(t.sh.fee);
+  let f=parts.join('+');if(parts.length>1) f+='='+t.total;
+  if(parts.length===0) f=String(t.total);
+  let extra='';
+  if(state.delivery==='mass') extra=' (ยังไม่รวมค่าส่งแมส ร้านแจ้งตามจริง)';
+  else if(t.sh.fee===null&&state.delivery==='ems') extra=' ('+t.sh.text+')';
+  return ['','💳 สรุปยอดชำระ','ยอดชำระ '+f+' บาท'+extra];
+}
+function rushTxt(){const f=rushFee();return f?' (งานด่วน +'+f+')':'';}
+function deliveryLines(){
+  const v=n=>(form.elements[n].value||'').trim()||'-',L=[],d=dmy(form.elements['date'].value);
+  if(state.delivery==='pickup') L.push('6. วันที่รับ : รับหน้าร้าน '+d+rushTxt(),'7. ผู้รับ : '+v('p_name')+' โทร '+v('p_phone'));
+  else if(state.delivery==='rider') L.push('6. วันที่รับ : ลูกค้าเรียกรถมารับเอง '+d+rushTxt(),'7. ผู้รับ : '+v('r_name')+' โทร '+v('r_phone'),'8. เวลารถมารับ : '+v('r_time'));
+  else if(state.delivery==='mass'){
+    L.push('6. วันที่ส่ง : ส่งแมส '+d+rushTxt(),'7. ผู้รับ : '+v('m_name'),'8. เวลาเรียกรถ : '+v('m_time'),'9. สถานที่ : '+v('m_place')+(form.m_loc.value.trim()?' ('+form.m_loc.value.trim()+')':''));
+  }else if(state.delivery==='ems') L.push('6. วันที่ส่ง : ส่งไปรษณีย์ EMS '+d+rushTxt()+(typeof PRICES[state.count][1]==='number'?' (ค่าส่ง +'+PRICES[state.count][1]+')':''),'7. ผู้รับ : '+v('e_name'),'8. ที่อยู่ : '+v('e_addr')+' '+v('e_zip'));
+  const note=(form.elements['note'].value||'').trim();
+  if(note) L.push('หมายเหตุ : '+note);
+  return L;
+}
+function fullText(){return orderText().concat(deliveryLines(),summaryLines(),['','รบกวนทางร้านแจ้งเลขบัญชีด้วยค่ะ 🙏']).join('\n');}
+function renderSummary(){updateRushNote();document.getElementById('summary').textContent=orderText().slice(1).concat(summaryLines()).join('\n');}
+function renderDelivery(){
+  const emsOk=PRICES[state.count][1]!==null,eb=document.getElementById('emsBtn');
+  eb.disabled=!emsOk;
+  if(!emsOk&&state.delivery==='ems') state.delivery=null;
+  document.getElementById('deliveryNote').textContent=emsOk?'':'ช่อ '+state.count+' ดอก ส่งแมสเท่านั้น';
+  document.querySelectorAll('.dgroup').forEach(g=>g.classList.toggle('hidden',g.dataset.for!==state.delivery));
+  paintSel();renderSummary();
+}
+document.querySelectorAll('.dm').forEach(b=>b.addEventListener('click',()=>{
+  if(b.disabled) return;
+  state.delivery=b.dataset.val;renderDelivery();
+}));
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=document.getElementById('err4');
+  err.style.color='';
+  const has=n=>!!form.elements[n].value.trim();
+  if(!state.delivery){err.textContent='กรุณาเลือกวิธีรับสินค้า';return;}
+  if(state.delivery==='pickup'&&!(has('p_name')&&has('p_phone'))){err.textContent='กรุณากรอกชื่อและเบอร์โทร';return;}
+  if(state.delivery==='rider'&&!(has('r_name')&&has('r_phone')&&has('r_time'))){err.textContent='กรุณากรอกชื่อ เบอร์โทร และเวลาที่รถจะมารับ';return;}
+  if(state.delivery==='mass'&&!(has('m_name')&&has('m_time')&&has('m_place'))){err.textContent='กรุณากรอกชื่อ เวลาเรียกรถ และสถานที่ส่ง';return;}
+  if(state.delivery==='mass'&&(form.m_time.value<'10:00'||form.m_time.value>'23:00')){err.textContent='ส่งแมสได้ตั้งแต่เวลา 10:00 ถึง 23:00 น. กรุณาเลือกเวลาใหม่';return;}
+  if(state.delivery==='ems'&&!(has('e_name')&&has('e_addr'))){err.textContent='กรุณากรอกชื่อและที่อยู่จัดส่งแบบละเอียด';return;}
+  if(state.delivery==='ems'&&!/^\d{5}$/.test(form.e_zip.value.trim())){err.textContent='กรุณากรอกรหัสไปรษณีย์ 5 หลัก';return;}
+  if(!form.date.value){err.textContent='กรุณาเลือกวันที่รับงาน';return;}
+  if(form.date.value<dayISO(1)){err.textContent='เลือกวันรับงานได้ตั้งแต่วันพรุ่งนี้เป็นต้นไป (พรุ่งนี้ = งานด่วน)';return;}
+  const msg=fullText();
+  const url='https://line.me/R/oaMessage/'+LINE_OA+'/?'+encodeURIComponent(msg);
+  try{if(navigator.clipboard) navigator.clipboard.writeText(msg);}catch(_){}      // สำรอง: คัดลอกข้อความไว้ให้ด้วย
+  err.style.color='#1a7f37';
+  err.textContent='กำลังเปิด LINE ร้าน... กดส่งข้อความในแชท ทางร้านจะแจ้งเลขบัญชีกลับให้ค่ะ (ถ้าข้อความไม่ขึ้นในช่องแชท วางข้อความที่คัดลอกไว้ได้เลย)';
+  window.location.href=url;
+});
+form.cardmsg.addEventListener('input',()=>enforceCardLimit());
+form.querySelectorAll('[name=writeMode]').forEach(r=>r.addEventListener('change',()=>{
+  document.getElementById('cardmsgWrap').classList.toggle('hidden',form.writeMode.value==='self');
+}));
+document.getElementById('copyBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText(fullText());alert('คัดลอกข้อความออเดอร์แล้ว นำไปวางในแชท LINE ร้านได้เลย');}
+  catch{prompt('คัดลอกข้อความนี้',fullText());}
+};
+</script>
+</body>
+</html>
