@@ -740,7 +740,7 @@ function orderText(){
   if(state.fluffy==='เพิ่มฟู 1 ชั้น') d.push('ห่อเพิ่มฟู 1 ชั้น +50');
   if(state.bag) d.push('ถุงกระดาษ'+state.bag+' +40');
   if(decorExtraPrice()) d.push('ตกแต่งเกินสิทธิ์ฟรี '+(decorItems()-decorRule().free)+' อย่าง +'+decorExtraPrice());
-  let card='ไม่เอา';
+  let card='-';
   if(state.card){
     const c=state.card.replace(/\s*\(\+5 บาท\)/,'');
     const msg=form.writeMode.value==='self'?'นำไปเขียนเอง':(form.cardmsg.value.trim().replace(/\n/g,' / ')||'ไม่ระบุข้อความ')+' (ร้านเขียนให้)';
@@ -751,7 +751,7 @@ function orderText(){
     '1. รุ่นสินค้า : '+state.count+' ดอก ('+PRICES[state.count][0]+' บาท)',
     '2. สีดอกไม้ : '+state.flower.map(th).join(' + '),
     '3. สีกระดาษ : '+paper,
-    '4. ของตกแต่ง : '+(d.length?d.join(', '):'ไม่เอา'),
+    '4. ของตกแต่ง : '+(d.length?d.join(', '):'-'),
     '5. การ์ด : '+card
   ];
 }
