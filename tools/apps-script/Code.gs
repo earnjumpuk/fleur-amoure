@@ -28,11 +28,15 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sh = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
 
+    // ขยายแท็บให้มีคอลัมน์ครบ (ถึง P = 16) ถ้าแท็บเล็กกว่านั้น
+    if (sh.getMaxColumns() < 16) sh.insertColumnsAfter(sh.getMaxColumns(), 16 - sh.getMaxColumns());
+
     // 1) ถ้ามีรหัสออเดอร์นี้อยู่แล้ว -> อัปเดตแถวเดิม (ลูกค้ากดส่งซ้ำ/แก้ไข) ไม่เพิ่มแถวใหม่
     let row = findRowById_(sh, d.id);
     const isNew = row === 0;
     if (isNew) {
       row = lastDataRow_(sh) + 1;
+      if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), row - sh.getMaxRows());
       if (row > 2) {   // คัดลอกรูปแบบ/ช่องเลือก/ชิปสีจากแถวบน ให้หน้าตาเหมือนแถวอื่น
         const src = sh.getRange(row - 1, 1, 1, 11), dst = sh.getRange(row, 1, 1, 11);
         src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
