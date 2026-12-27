@@ -34,7 +34,7 @@ catalog='''  <section id="catalog" data-view class="hidden">
 '''
 i=s.index('  <section id="custom" data-view')
 s=s[:i]+catalog+s[i:]
-s=s.replace('</style>','  .catbtns{display:flex;flex-direction:column;gap:12px;max-width:280px;margin:22px auto 0}\n  .catbtns .btn{display:block;width:100%;padding:14px 10px}\n</style>',1)
+s=s.replace('</style>','  .catbtns{display:flex;flex-direction:column;gap:12px;max-width:220px;margin:22px auto 0}\n  .catbtns .btn{display:block;width:100%;padding:13px 10px;border-radius:999px}\n</style>',1)
 s=s.replace("if(!views.some(v=>v.id===id)) id='home';","if(!views.some(v=>v.id===id)) id='glitter';")
 s=s.replace("show(location.hash.slice(1)||'home');","show(location.hash.slice(1)||'glitter');")
 (root/'order.html').write_text(s,encoding='utf-8')
