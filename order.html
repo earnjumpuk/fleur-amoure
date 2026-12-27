@@ -212,6 +212,8 @@
   .fgrid{display:grid;grid-template-columns:70px 1fr 1fr;gap:12px 14px;font-size:10px;text-transform:uppercase;margin-top:22px;align-items:start}
   .fgrid a{color:#fff}
   .fgrid .loc{grid-column:3 / 4}
+  .catbtns{display:flex;flex-direction:column;gap:12px;max-width:280px;margin:22px auto 0}
+  .catbtns .btn{display:block;width:100%;padding:14px 10px}
 </style>
 </head>
 <body>
@@ -261,10 +263,14 @@
   <!-- ============ สั่งทำ (Custom) ============ -->
   <section id="catalog" data-view class="hidden">
     <h1>ตัวอย่างงาน</h1>
-    <p class="lead">กำลังจัดทำแคตตาล็อกตัวอย่างงานพร้อมราคา เร็วๆ นี้<br>ระหว่างนี้ดูตัวอย่างงานของร้านได้ที่ Instagram หรือสอบถามแบบที่ชอบทาง LINE ได้เลยค่ะ</p>
-    <p class="center" style="margin-top:22px"><a class="btn" href="https://www.instagram.com/flo.ralbe/" target="_blank" rel="noopener">ดูตัวอย่างงานที่ IG</a></p>
-    <p class="center" style="margin-top:12px"><a class="btn" href="https://line.me/R/ti/p/@097agqml" target="_blank" rel="noopener">สอบถามทาง LINE</a></p>
-    <p class="center" style="margin-top:12px"><a class="btn" href="#custom" data-go="custom">สั่งทำ (Custom)</a></p>
+    <p class="lead">ดูตัวอย่างงานพร้อมแบบและราคาของร้านได้เลยค่ะ ถ้าชอบแบบไหน สั่งทำหรือสอบถามทาง LINE ได้ทันที</p>
+    <div class="catbtns">
+      <a class="btn" href="https://www.canva.com/design/DAHQHbwIiG8/zoQn53lrjb_7JXZ6VVx9mg/view" target="_blank" rel="noopener">ตัวอย่างงานและราคาแต่ละแบบ</a>
+      <a class="btn" href="https://www.instagram.com/flo.ralbe/" target="_blank" rel="noopener">ดูตัวอย่างงานที่ IG</a>
+      <a class="btn" href="https://www.tiktok.com/@flo.ralbe" target="_blank" rel="noopener">ดูตัวอย่างงานที่ TikTok</a>
+      <a class="btn" href="https://line.me/R/ti/p/@097agqml" target="_blank" rel="noopener">สอบถามทาง LINE</a>
+      <a class="btn" href="#custom" data-go="custom">สั่งทำ (Custom)</a>
+    </div>
     <p class="center" style="margin-top:16px"><a href="#glitter" data-go="glitter" style="font-size:13px">&larr; กลับ</a></p>
   </section>
 
