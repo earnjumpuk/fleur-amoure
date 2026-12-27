@@ -24,7 +24,7 @@ catalog='''  <section id="catalog" data-view class="hidden">
     <div class="catbtns">
       <a class="btn" href="https://www.canva.com/design/DAHQHbwIiG8/zoQn53lrjb_7JXZ6VVx9mg/view" target="_blank" rel="noopener">ตัวอย่างงานและราคาแต่ละแบบ</a>
       <a class="btn" href="https://www.instagram.com/flo.ralbe/" target="_blank" rel="noopener">ดูตัวอย่างงานที่ IG</a>
-      <a class="btn" href="https://www.tiktok.com/@flo.ralbe" target="_blank" rel="noopener">ดูตัวอย่างงานที่ TikTok</a>
+      <a class="btn" href="https://www.tiktok.com/@floral.be" target="_blank" rel="noopener">ดูตัวอย่างงานที่ TikTok</a>
       <a class="btn" href="https://line.me/R/ti/p/@097agqml" target="_blank" rel="noopener">สอบถามทาง LINE</a>
       <a class="btn" href="#custom" data-go="custom">สั่งทำ (Custom)</a>
     </div>
