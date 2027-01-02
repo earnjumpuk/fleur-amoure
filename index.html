@@ -183,6 +183,8 @@
   .pprice{margin:4px 0 0;font-size:12px;text-align:right}
   .dfluffy{margin-top:8px}
   .dbag{margin-top:26px}
+  .dbag .bagpair{aspect-ratio:1/1;max-width:340px;margin:0 auto;border-radius:8px}
+  .dbag .pills{justify-content:center}
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   .frow{max-width:300px;margin:0 auto}
   .dfluffy .ptitle,.dbag .ptitle{justify-content:center}
@@ -191,7 +193,7 @@
   .dmini{margin-bottom:0}
   .bagimg{width:100%;aspect-ratio:148/175;border-radius:12px}
   .dbag .hw2{text-align:left;margin-top:10px}
-  .dbag .pills{justify-content:flex-start;margin-top:8px}
+  .dbag .pills{margin-top:12px}
   .hw2{font-family:'Noto Sans Thai',sans-serif;font-style:normal;font-weight:400;color:#555;font-size:12px;line-height:1.4;margin-top:8px;text-align:center}
   .pillo{border:0;border-radius:999px;background:#ececec;color:var(--ink);padding:8px 22px;font:inherit;font-size:13px;cursor:pointer}
   .pillo.sel{box-shadow:inset 0 0 0 2px var(--ink)}
@@ -519,10 +521,12 @@
         </div>
         <div class="dbag">
           <p class="ptitle sm"><span>ถุงกระดาษ 40฿</span></p>
-          <div class="frow">
-            <button type="button" class="ot" data-group="bag" data-val="สีขาว"><span class="ph" data-img="deco-bag-white.jpg"></span><span class="l">ถุงสีขาว</span></button>
-            <button type="button" class="ot" data-group="bag" data-val="สีดำ"><span class="ph" data-img="deco-bag-black.jpg"></span><span class="l">ถุงสีดำ</span></button>
+          <div class="ph bagpair" data-img="deco-bag-pair.jpg"></div>
+          <div class="pills">
+            <button type="button" class="ot pillo" data-group="bag" data-val="สีขาว">ถุงสีขาว</button>
+            <button type="button" class="ot pillo" data-group="bag" data-val="สีดำ">ถุงสีดำ</button>
           </div>
+        </div>
         </div>
 
         <div class="ctl"><button type="button" class="link" data-back>back</button><button type="button" class="btn" data-next>next</button></div>
